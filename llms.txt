@@ -1,0 +1,26 @@
+# Die KI-Abkürzung
+
+> Die KI-Abkürzung (ki-abkuerzung.de) zeigt Frauen mit vollem Alltag, oft ab 40, wie KI im Job, in der Familie und im Haushalt ganz praktisch Arbeit abnimmt. Ohne Technik-Vorwissen und ohne Fachchinesisch.
+
+Angebote: ein Live-Kurs an vier Abenden in kleiner Gruppe (10 Plätze, Start 2027, Vorteilspreis 197 € für die erste Runde über die Warteliste, danach 499 €) sowie kostenlose Anleitungen mit fertigen Prompts für Claude, ChatGPT oder Gemini.
+
+## Seiten
+
+- [Startseite](https://ki-abkuerzung.de/): Überblick über Live-Kurs, Gratis-Anleitungen und Playbooks
+- [Live-Kurs „Die KI-Abkürzung“](https://ki-abkuerzung.de/kurs/): vier Abende à 3 Stunden, Inhalte, Ablauf, Preis, Warteliste, Fragen
+- [Kostenlos starten](https://ki-abkuerzung.de/gratis/): Übersicht aller kostenlosen Anleitungen
+
+## Kostenlose Anleitungen
+
+- [Deine Woche Content, fertig geschrieben](https://ki-abkuerzung.de/gratis/woche-content/): ein Start-Prompt, mit dem die KI ein Marken-Profil anlegt, 8 Ideen vorschlägt, einen Wochenplan erstellt und 5 fertige Social-Media-Beiträge schreibt (Videoplan fürs Video-Studio, Bild-Prompts für Pinterest, Instagram und TikTok)
+- [Dein Monat Content](https://ki-abkuerzung.de/gratis/monat-content/): 20 Social-Media-Beiträge für einen Monat mit Monatstabelle, Skripten und Bild-Prompts
+- [LinkedIn mit Claude](https://ki-abkuerzung.de/gratis/linkedin-skill/): deutsche Anleitung zum Einrichten des LinkedIn Agent Skill in Claude, 11 Helfer für Beiträge, Kommentare und Profil
+
+## Werkzeuge
+
+- [Video-Studio](https://ki-abkuerzung.de/werkzeuge/video-studio/): kostenloses Werkzeug im Browser für Single-Posts, Highlights und kurze Teile, die Dateien bleiben auf dem Gerät
+
+## Optional
+
+- [Impressum](https://ki-abkuerzung.de/impressum/)
+- [Datenschutz](https://ki-abkuerzung.de/datenschutz/)

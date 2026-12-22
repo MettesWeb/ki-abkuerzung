@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deine Woche Content mit KI | Die KI-Abkürzung</title>
+<meta name="description" content="Kostenloser Start-Prompt für Claude, ChatGPT oder Gemini: Die KI lernt dich kennen, plant deine Woche und schreibt 5 fertige Social-Media-Beiträge mit Videoplan oder Bild-Prompt.">
+<meta name="author" content="Die KI-Abkürzung">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#f7efe6">
+<link rel="canonical" href="https://ki-abkuerzung.de/gratis/woche-content/">
+<link rel="alternate" hreflang="de" href="https://ki-abkuerzung.de/gratis/woche-content/">
+<link rel="alternate" hreflang="x-default" href="https://ki-abkuerzung.de/gratis/woche-content/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deine Woche Content, fertig geschrieben">
+<meta property="og:description" content="Ein Prompt, eine Woche Social Media: Marken-Profil, Ideen, Wochenplan und 5 fertige Beiträge. Kostenlos, für Claude, ChatGPT oder Gemini.">
+<meta property="og:url" content="https://ki-abkuerzung.de/gratis/woche-content/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Die KI-Abkürzung">
+<meta property="og:image" content="https://ki-abkuerzung.de/kurs/bilder/alltag-kueche.webp">
+<meta property="og:image:alt" content="Frau im Blazer in der Küche mit Laptop und Kaffee (KI-generiertes Bild)">
+<meta property="article:author" content="Die KI-Abkürzung">
+<meta property="article:modified_time" content="2026-12-22T00:00:00+01:00">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ki-abkuerzung.de/gratis/woche-content/#artikel",
+      "mainEntityOfPage": "https://ki-abkuerzung.de/gratis/woche-content/",
+      "headline": "Deine Woche Content, fertig geschrieben",
+      "description": "Kostenloser Start-Prompt für Claude, ChatGPT oder Gemini: Die KI lernt dich kennen, plant deine Woche und schreibt 5 fertige Social-Media-Beiträge mit Videoplan oder Bild-Prompt.",
+      "image": "https://ki-abkuerzung.de/kurs/bilder/alltag-kueche.webp",
+      "author": { "@type": "Organization", "@id": "https://ki-abkuerzung.de/#marke", "name": "Die KI-Abkürzung" },
+      "publisher": { "@type": "Organization", "@id": "https://ki-abkuerzung.de/#marke", "name": "Die KI-Abkürzung", "url": "https://ki-abkuerzung.de/" },
+      "dateModified": "2026-12-22",
+      "inLanguage": "de-DE",
+      "isAccessibleForFree": true,
+      "isPartOf": { "@type": "CollectionPage", "url": "https://ki-abkuerzung.de/gratis/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Die KI-Abkürzung", "item": "https://ki-abkuerzung.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Kostenlos starten", "item": "https://ki-abkuerzung.de/gratis/" },
+        { "@type": "ListItem", "position": 3, "name": "Deine Woche Content, fertig geschrieben", "item": "https://ki-abkuerzung.de/gratis/woche-content/" }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/* Layout: ein goldener Faden führt vom verknoteten Alltag bis zum fertigen Beitrag. Creme trägt, Espresso rahmt. */
+:root{
+  --creme:#F7EFE6; --puder:#EEDDD0; --weiss:#FFFAF4; --espresso:#2E211A; --mokka:#4A372B;
+  --text:#3A2A20; --leise:#725B4C; --kupfer:#8C5228; --gold:#D29A61; --goldhell:#F0BD82; --linie:rgba(140,82,40,.22);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--text);font:400 17px/1.6 var(--body);overflow-wrap:break-word}
+.in{max-width:1040px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;text-wrap:balance;letter-spacing:-.015em}
+h1{font-size:clamp(50px,14vw,104px)}
+h2{font-size:clamp(38px,9.5vw,64px)}
+h3{font-size:27px}
+em{font-style:italic;font-weight:500;color:var(--kupfer)}
+a{color:var(--kupfer)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+.fein{font-size:15px;color:var(--leise)}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:15;background:rgba(255,250,244,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+.kopf .in{display:flex;align-items:center;gap:10px;padding-block:12px}
+.kopf .marke{display:inline-flex;align-items:center;gap:10px;color:var(--espresso);text-decoration:none}
+.kopf nav{display:none;gap:26px;margin-left:auto;font-size:15px}
+.kopf nav a{color:var(--leise);text-decoration:none}
+.kopf nav a:hover{color:var(--espresso)}
+.kopf .knopf-klein{margin-left:auto;background:var(--espresso);color:var(--weiss);text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;white-space:nowrap}
+@media(min-width:760px){.kopf nav{display:flex}.kopf .knopf-klein{margin-left:22px}}
+@media(max-width:420px){.kopf svg{width:28px;height:28px}.kopf b{font-size:19px}.kopf .knopf-klein{padding:8px 14px;font-size:13px}.kopf .lang{display:none}}
+.kopf svg{width:34px;height:34px}
+.kopf b{font:600 23px/1 var(--display)}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 85% 0%,#F3D9BF 0%,transparent 60%),radial-gradient(90% 60% at 0% 100%,var(--puder),transparent 70%),var(--creme);padding:104px 0 56px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;z-index:2;display:grid;gap:30px}
+.lead{font-size:19px;max-width:34em;margin-top:20px}
+.faden{width:100%;max-width:640px;display:block;overflow:visible}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:999px;border:0;background:linear-gradient(120deg,var(--goldhell),var(--gold) 45%,var(--goldhell));background-size:220% 100%;color:var(--espresso);font-weight:700;font-size:17px;text-decoration:none;text-align:center;transition:background-position .6s,transform .25s}
+.knopf:hover{background-position:100% 0;transform:translateY(-2px)}
+.fakten{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}
+.fakten span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:2px}
+.wechsel{display:inline-block;padding:12px 0;font-weight:600}
+/* Abschnitte */
+section{padding:68px 0}
+.puder{background:var(--puder)}
+.kopfzeile{max-width:22em}
+.kopfzeile p{margin-top:14px;font-size:18px}
+/* Schritte mit Chat */
+.probe{display:grid;gap:24px;margin-top:30px}
+.schritte{position:relative;display:grid;gap:4px;padding-left:30px}
+.schritte::before,.schritte::after{content:"";position:absolute;left:11px;top:26px;bottom:26px;width:2px;background:var(--linie)}
+.schritte::after{background:linear-gradient(var(--goldhell),var(--gold));transform-origin:top;transform:scaleY(var(--f,0));transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.schritt{position:relative;text-align:left;background:none;border:0;color:inherit;min-height:60px;padding:10px 12px}
+.schritt::before{content:"";position:absolute;left:-26px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--creme);border:2px solid #B79C88;z-index:1;transition:.35s}
+.schritt b{display:block;font:600 25px/1.15 var(--display)}
+.schritt span{color:var(--leise);font-size:16px}
+.schritt[aria-selected=true]::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 7px rgba(210,154,97,.25)}
+.schritt[aria-selected=true] b{font-style:italic;color:var(--kupfer)}
+.chat{background:var(--espresso);border-radius:30px;padding:22px 16px 20px;min-height:420px;box-shadow:0 30px 60px -24px rgba(46,33,26,.55);min-width:0}
+.chat header{display:flex;justify-content:space-between;gap:10px;color:var(--goldhell);font-size:14px;padding:0 6px 14px;border-bottom:1px solid rgba(240,189,130,.22)}
+.msgs{display:grid;gap:10px;padding-top:16px}
+.msg{max-width:92%;padding:12px 15px;border-radius:20px;font-size:16px;line-height:1.5;animation:rein .45s both}
+.ki{background:#F7EFE6;border-bottom-left-radius:5px;justify-self:start}
+.du{background:linear-gradient(120deg,var(--goldhell),var(--gold));color:var(--espresso);border-bottom-right-radius:5px;justify-self:end;font-weight:500}
+@keyframes rein{from{transform:translateY(12px) scale(.97)}to{transform:none}}
+/* Prompt */
+.dunkel{background:var(--espresso);color:var(--creme);position:relative;overflow:hidden}
+.dunkel em{color:var(--goldhell)}
+.dunkel .fein{color:#CDB9A8}
+.rolle{margin-top:26px;border-radius:26px;background:#3B2B22;border:1px solid rgba(240,189,130,.28);overflow:hidden}
+.rolle pre{font:400 15.5px/1.6 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;padding:22px 18px 10px;max-height:230px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.rolle.auf pre{max-height:none;-webkit-mask-image:none;mask-image:none}
+.rolle .unten{display:grid;gap:4px;padding:14px 16px 10px}
+.mehr{min-height:48px;background:none;border:0;color:var(--goldhell);font-weight:600}
+.tipp{margin-top:22px;font:500 italic 25px/1.3 var(--display);max-width:26em}
+/* Profil */
+.profil{margin-top:28px;background:var(--weiss);border-radius:6px 34px 34px 34px;padding:26px 22px;box-shadow:0 24px 50px -30px rgba(74,55,43,.6);display:grid;gap:14px;max-width:620px;transform:rotate(-.6deg)}
+.profil dt{color:var(--kupfer);font-weight:600;font-size:15px}
+.profil dd{font:500 23px/1.25 var(--display)}
+.beispiel{display:inline-block;border:1px solid var(--kupfer);color:var(--kupfer);border-radius:999px;padding:3px 13px;font-size:14px;font-weight:600;justify-self:start}
+/* Karten zum Umdrehen */
+.band{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 30px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.karte{flex:0 0 min(290px,82vw);scroll-snap-align:center;height:430px;perspective:1200px;border:0;background:none;text-align:left;color:inherit;padding:0}
+.dreh{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.5,0,.2,1)}
+.karte[aria-pressed=true] .dreh{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;padding:24px 22px;display:flex;flex-direction:column;overflow-y:auto}
+.vorn{justify-content:space-between;color:var(--espresso)}
+.vorn .hook{font:600 37px/1.04 var(--display);letter-spacing:-.01em}
+.k1 .vorn{background:linear-gradient(160deg,#F5D7B4,#E2B281)}.k2 .vorn{background:linear-gradient(160deg,#E7D3C6,#CDAE9B)}
+.k3 .vorn{background:linear-gradient(160deg,#DDE0CC,#B9BF9F)}.k4 .vorn{background:linear-gradient(160deg,#F2E3D2,#D9BC9D)}.k5 .vorn{background:linear-gradient(160deg,#EBC9BC,#D69F8B)}
+.hinten{transform:rotateY(180deg);background:var(--weiss);font-size:16px;line-height:1.5;gap:10px;border:1px solid var(--linie)}
+.hinten b{color:var(--kupfer);font-size:15px}
+.hinten span:not(.pfeil){padding-left:16px;position:relative}.hinten span:not(.pfeil)::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hinten .pfeil{margin-top:auto;color:var(--kupfer);font-weight:600}
+.vorn .drin{font-size:14px;font-weight:600;opacity:.75}
+.tage{display:flex;gap:8px;justify-content:center;margin:6px 0 22px}
+.tage button{border:1px solid var(--linie);background:var(--weiss);color:var(--leise);border-radius:999px;padding:8px 16px;font-weight:600}
+.tage button[aria-selected=true]{background:var(--espresso);color:var(--weiss);border-color:var(--espresso)}
+.beitrag{background:var(--weiss);border:1px solid var(--linie);border-radius:30px;padding:28px 22px;box-shadow:0 30px 60px -40px rgba(46,33,26,.4)}
+.beitrag .art{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--kupfer);font-weight:600}
+.beitrag h3{margin:6px 0 18px}
+.beitrag h4{font:600 15px/1.3 var(--body);color:var(--espresso);margin:18px 0 8px}
+.beitrag h4:first-child{margin-top:0}
+.spalten{display:grid;gap:26px}
+@media(min-width:820px){.spalten{grid-template-columns:1.15fr 1fr;gap:40px}.beitrag{padding:36px 40px}}
+.szenen{list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.5}
+.szenen li{background:var(--creme);border-radius:16px;padding:12px 14px}
+.szenen b{color:var(--kupfer);font-weight:600}
+.sek{display:block;width:fit-content;font-size:12px;font-weight:700;background:var(--espresso);color:var(--goldhell);border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.kanaele dl{display:grid;gap:12px}
+.kanaele dt{font-size:13px;font-weight:700;color:var(--kupfer);letter-spacing:.06em;text-transform:uppercase}
+.kanaele dd{background:var(--creme);border-radius:16px;padding:12px 14px;font-size:15.5px;line-height:1.5;margin-top:-4px}
+.prompt{background:var(--espresso);color:#f3e6d8;border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.55}
+.pin{aspect-ratio:2/3;max-width:230px;border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(255,250,244,0) 40%,rgba(185,191,159,.55)),linear-gradient(160deg,#F2E3D2,#DDE0CC);margin-bottom:6px;box-shadow:0 20px 40px -24px rgba(46,33,26,.5)}
+.pin.p2{background:linear-gradient(180deg,rgba(255,250,244,0) 40%,rgba(226,178,129,.5)),linear-gradient(160deg,#F7EFE6,#EBD5BE)}
+.pin.p3{background:linear-gradient(180deg,rgba(255,250,244,0) 40%,rgba(214,159,139,.45)),linear-gradient(160deg,#F5E6DA,#E7D3C6)}
+.pin-titel{font:600 28px/1.02 var(--display);color:var(--espresso)}
+.pin-unter{font-size:14px;color:var(--mokka)}
+.pin-hinweis{margin-top:auto;font-size:12px;color:var(--leise);border:1px dashed var(--leise);border-radius:12px;padding:6px 8px;text-align:center}
+.hinten mark{background:#F8DDB6;border-radius:4px;padding:0 3px;color:inherit}
+/* Bild-Schritte */
+.zwei{display:grid;gap:34px;margin-top:28px}
+.zwei ol{padding-left:1.2em;margin-top:12px;display:grid;gap:10px}
+.zwei p{margin-top:10px}
+/* Finale */
+.finale h2{max-width:13em}
+.demo{margin-top:30px;display:grid;gap:18px;background:#3B2B22;border:1px solid rgba(240,189,130,.28);border-radius:30px;padding:24px 18px}
+.schalter{display:flex;align-items:center;gap:16px;background:none;border:0;color:inherit;text-align:left;min-height:56px;font-weight:600;font-size:18px}
+.schalter i{flex:none;width:74px;height:42px;border-radius:99px;background:#5E4A3D;position:relative;transition:.35s}
+.schalter i::after{content:"";position:absolute;left:5px;top:5px;width:32px;height:32px;border-radius:50%;background:var(--creme);transition:.35s}
+.schalter[aria-checked=true] i{background:var(--gold)}.schalter[aria-checked=true] i::after{left:37px}
+.kanal{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 2px;border-top:1px solid rgba(240,189,130,.2);font:600 25px/1.2 var(--display)}
+.kanal span{font:600 15px var(--body);color:#CDB9A8;transition:.4s}
+.kanal.fertig span{color:var(--espresso);background:var(--goldhell);border-radius:99px;padding:4px 13px}
+.drin{list-style:none;display:grid;gap:12px;margin-top:20px}
+.drin li{padding-left:28px;position:relative}
+.drin li::before{content:"";position:absolute;left:2px;top:.75em;width:14px;height:2px;background:var(--gold)}
+.preis{font:600 60px/1 var(--display);color:var(--goldhell);margin:30px 0 18px}
+footer{padding:34px 0 50px;font-size:15px;color:var(--leise);background:var(--creme)}
+footer p+p{margin-top:10px}
+footer a{display:inline-block;padding:8px 0}
+.funkel{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:50}
+.leiste{position:fixed;inset:0 0 auto;height:3px;z-index:20;background:linear-gradient(90deg,var(--goldhell),var(--kupfer));transform-origin:left;transform:scaleX(0)}
+@media (min-width:800px){
+  .hero{padding:130px 0 90px}.hero .in{grid-template-columns:1.05fr .95fr;align-items:center}.hero .fuss{grid-column:1/-1}
+  .probe{grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}.zwei{grid-template-columns:1fr 1fr}
+  section{padding:104px 0}.chat{padding:28px 26px}.demo{grid-template-columns:1fr 1.3fr;padding:38px;align-items:center}
+  .finale .zwei{margin-top:40px}.band{padding-inline:max(20px,calc((100vw - 1000px)/2))}.knopf{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.faden .knoten{fill:none;stroke:#B79C88;stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:0}
+.faden .weg{fill:none;stroke:url(#g);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 3px 6px rgba(210,154,97,.45))}
+.faden .punkt{stroke:#C98B4E;stroke-width:7;filter:none}
+.faden text{font:600 16px var(--body);fill:var(--text)}
+@keyframes zieh{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes auf{from{opacity:.15}to{opacity:1}}
+@keyframes da{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+.faden .knoten{animation:zieh 1.9s ease-in-out both}
+.faden .weg{animation:zieh 2.6s 1.8s cubic-bezier(.45,.1,.4,1) both}
+.faden .strich{animation:zieh .3s 4.4s both}
+.faden .punkt{animation:da .2s 4.8s both}
+.faden .ziel{animation:auf .6s 4s both}
+}
+.wz{display:grid;gap:14px;margin-top:18px}
+@media(min-width:640px){.wz{grid-template-columns:1fr 1fr}}
+.wz>a,.wz>div{display:block;background:#2E211A;color:#F7EFE6;border-radius:22px;padding:22px;text-decoration:none;transition:transform .2s}
+.wz>a:hover{transform:translateY(-3px)}
+.wz b{display:block;font:600 27px/1.1 "Cormorant Garamond",Georgia,serif;color:#FFFAF4}
+.wz span{display:block;font-size:15px;line-height:1.5;color:#cdb9a8;margin-top:6px}
+.wz .los{color:#F0BD82;font-weight:700;margin-top:12px}
+.wz .bald{opacity:.72}
+</style>
+</head>
+<body>
+<div class="leiste" aria-hidden="true"></div>
+<header class="kopf"><div class="in">
+  <a class="marke" href="../../">  <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31C9 8 23 6 19 18S7 28 17 29 33 20 35 9" stroke="#B79C88" stroke-width="1.6"/><path d="M5 31C15 27 27 18 35 9" stroke="#D29A61" stroke-width="3.4" stroke-linecap="round"/></svg>
+  <b>Die KI-Abkürzung</b></a>
+  <nav aria-label="Seitenbereiche"><a href="../">Alle Gratis-Anleitungen</a><a href="#so-gehts">So geht's</a><a href="#prompt">Start-Prompt</a><a href="#beispiele">Beispiele</a></nav>
+  <a class="knopf-klein" href="#prompt"><span class="lang">Zum </span>Start-Prompt</a>
+</div></header>
+
+<div class="hero"><canvas id="staub" aria-hidden="true"></canvas><div class="in">
+  <div>
+    <h1>Deine Woche Content, <em>fertig geschrieben</em></h1>
+    <p class="lead">Ein einziger Prompt macht aus deinem KI-Chat eine Content-Assistentin. Sie lernt dich kennen, schlägt Ideen vor und schreibt dir 5 komplette Beiträge in deinem Ton. Du entscheidest nach jedem Schritt.</p>
+  </div>
+  <svg class="faden" viewBox="0 0 360 290" role="img" aria-label="Ein verknoteter Faden löst sich und schreibt das Wort fertig"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="352" y2="0"><stop stop-color="#8C5228"/><stop offset=".55" stop-color="#C98B4E"/><stop offset="1" stop-color="#E3AA6A"/></linearGradient></defs><path class="knoten" pathLength="1" d="M96 12C40 -6 4 40 34 66S112 78 108 40 52 10 44 48 96 100 128 70 130 6 98 22 62 92 92 98 158 62 138 34 74 34 62 70 20 128 8 164C2 186 2 204 10 208"/><path class="weg" pathLength="1" d="M10 208C34 206 62 164 62 126C62 102 45 101 44 126C43 160 43 212 41 250C40 273 55 274 58 252C60 232 53 212 45 207C57 211 69 207 79 198C96 189 103 170 93 165C83 161 75 178 77 194C79 213 98 214 112 201C121 191 127 176 129 163C131 173 141 175 150 169C154 176 147 193 149 203C151 214 163 210 171 201C181 189 189 150 193 122C189 154 183 186 185 201C187 214 201 210 209 201C217 191 223 176 226 165C223 180 219 195 222 204C225 214 237 210 245 200C249 182 270 160 288 170C272 160 257 178 257 193C257 213 280 210 287 172C285 202 283 232 277 253C270 276 246 273 251 254C255 236 285 219 309 205C326 196 340 182 352 164"/><path class="weg strich" pathLength="1" d="M172 154C184 150 200 149 212 150"/><path class="weg punkt" pathLength="1" d="M229 142L230 143"/><text x="160" y="22">Keine Idee</text><text class="ziel" x="356" y="98" text-anchor="end">5 Beiträge</text></svg>
+  <div class="fuss">
+    <div class="fakten"><span>Gratis</span><span>Für Claude, ChatGPT oder Gemini</span><span>Beim ersten Mal etwa 45 Minuten, danach 30 (geschätzt)</span></div>
+    <div style="display:grid;gap:8px;margin-top:22px"><a class="knopf" href="#prompt">Zum Start-Prompt</a>
+    <a class="wechsel" href="../monat-content/">Du planst lieber monatlich? Zum Monatsplan</a></div>
+  </div>
+</div></div>
+
+<section id="so-gehts"><div class="in">
+  <div class="kopfzeile"><h2>So fühlt sich <em>das an</em></h2><p>Tippe die vier Schritte an. Die Antworten stammen aus unserem Test mit Claude, das Thema ist ausgedacht.</p></div>
+  <div class="probe">
+    <div class="schritte" role="tablist" aria-label="Die vier Schritte">
+      <button class="schritt" role="tab" aria-selected="true"><b>1. Kennenlernen</b><span>8 Fragen, dann steht dein Marken-Profil</span></button>
+      <button class="schritt" role="tab" aria-selected="false"><b>2. Ideen</b><span>8 Vorschläge, du wählst 5</span></button>
+      <button class="schritt" role="tab" aria-selected="false"><b>3. Wochenplan</b><span>Montag bis Freitag auf einen Blick</span></button>
+      <button class="schritt" role="tab" aria-selected="false"><b>4. Fertige Beiträge</b><span>Text für jeden deiner Kanäle</span></button>
+    </div>
+    <div class="chat" role="tabpanel" aria-live="polite"><header><span>Deine Content-Assistentin</span><span>Beispiel</span></header><div class="msgs"><div class="msg ki">Frage 1 von 8: Worüber postest du?</div><div class="msg du">Schnelle Feierabendküche, einfache Gerichte unter 20 Minuten</div><div class="msg ki">Schnelle Gerichte unter 20 Minuten für den Feierabend, das ist ein klares Thema.</div><div class="msg ki">Frage 2 von 8: Wen willst du erreichen, und was beschäftigt diese Menschen?</div></div></div>
+  </div>
+</div></section>
+
+<section class="dunkel" id="prompt"><div class="in">
+  <div class="kopfzeile"><h2>Dein <em>Start-Prompt</em></h2><p>Neuen Chat öffnen, einfügen, abschicken. Du brauchst nur zwei Texte, die du selbst geschrieben hast. Eine lange WhatsApp reicht.</p></div>
+  <div class="rolle"><pre>Du bist meine Content-Assistentin. Du planst mit mir eine Woche Social Media: 5 fertige Beiträge. Sprich Deutsch und duze mich. Erkläre Fachwörter kurz.
+
+SO ARBEITEN WIR (Schritt 1 bis 4)
+Schreib über jede Antwort „Schritt X von 4“. Halte nach jedem Schritt an und frag: „Passt das, oder soll ich etwas ändern?“ Mach erst weiter, wenn ich „weiter“ schreibe. Ausnahme: In Schritt 1 stellst du erst alle Fragen.
+
+Schritt 1: Kennenlernen
+Frag, ob ich schon ein Marken-Profil habe. Wenn ja: Ich füge es ein, du fasst es in 2 Sätzen zusammen. Wenn nein: Stell mir diese 8 Fragen, immer nur EINE pro Nachricht, jeweils mit einem kurzen Beispiel. Ist meine Antwort unklar, frag einmal nach.
+1. Worüber postest du?
+2. Wen willst du erreichen, und was beschäftigt diese Menschen?
+3. Was soll dein Content bewirken?
+4. Welche Kanäle nutzt du? (Instagram, TikTok, YouTube, Pinterest)
+5. Wie soll es klingen? Welche Wörter magst du gar nicht?
+6. Welche Farben und welcher Bildstil passen zu dir? Willst du selbst zu sehen sein?
+7. Hast du ein Angebot, auf das du hinweisen möchtest? Was ist genau drin, und wo bekommt man es? („Nein“ ist okay.)
+8. Füg zwei Texte ein, die du selbst geschrieben hast. (Keine da? Dann schreib 3 Sätze so, wie du sie einer Freundin schicken würdest.)
+Danach schreibst du mein MARKEN-PROFIL in einen Codeblock mit diesen Zeilen: Thema, Zielgruppe, Sorgen und Wünsche, Ziel, Kanäle, Ton, Verbotene Wörter, Farben und Bildstil, Zu sehen sein, Angebot, Stimmprobe (3 typische Merkmale und 2 wörtliche Sätze aus meinen Texten). Sag mir, dass ich es speichern und nächstes Mal wieder einfügen soll.
+
+Schritt 2: Ideen
+Gib mir 8 nummerierte Ideen. Pro Idee: Thema in einem Satz, Art (Tipp, Geschichte, Fehler, Frage), Format (Eigenes Video oder KI-Bild). Markiere deine 5 Favoriten mit einem Stern. Schreib dazu, dass ich entweder 5 Nummern oder nur „weiter“ antworten kann.
+
+Schritt 3: Wochenplan
+Eine Tabelle mit 5 Zeilen: Tag (Mo bis Fr), Idee, Art, Format, Kanäle. Nur meine Kanäle. Nutze ich Pinterest, kommen Videos dort als Video-Pin dazu.
+
+Schritt 4: Fertige Beiträge
+Schreib alle 5 Beiträge komplett, jeden als eigenen Block mit der Überschrift „Tag – Format – Thema“. Pro Beitrag:
+- Hook: erster Satz, höchstens 8 Wörter. Er soll sofort neugierig machen.
+- Bei „Eigenes Video“ ein Videoplan für mein kostenloses Video-Studio, alles im Hochformat:
+  · Typ, passend zur Idee, mit einem Satz warum: Single-Post (ein Clip, 10 bis 30 Sekunden, mit Musik), Highlight (3 bis 6 Clips von je 5 bis 8 Sekunden, auf dem Beat geschnitten, 30 oder 60 Sekunden, mit Musik) oder Cutten (ein längeres Video von 1 bis 3 Minuten, in dem ich etwas erzähle; das Studio schneidet es in Teile von 15 bis 60 Sekunden, mein Ton bleibt). Bei Single-Post und Highlight gibt es keine Sprache.
+  · Bei Single-Post und Highlight die Clips als Tabelle: Reihenfolge | Clip | Was man sieht | Länge in Sekunden. Clip ist entweder ein Rohvideo, das in mehreren Videos funktioniert („Rohvideo 1“, „Rohvideo 2“ …), oder eine Szene, die nur dieses Video braucht („Szene A“, „Szene B“ …, nach Z kommt AA). Höchstens 2 Szenen pro Video, nutze Rohvideos so oft wie möglich. Habe ich dir „Mein Rohmaterial“ gegeben, nimm zuerst diese Rohvideos und mach bei Rohvideos und Szenen mit der nächsten freien Nummer bzw. dem nächsten Buchstaben weiter.
+  · Bei Cutten statt der Tabelle: was man sieht und ein Sprechzettel mit 3 bis 5 Stichpunkten, die ich frei erzähle. Jeder Teil soll für sich verständlich sein. Nicht Wort für Wort.
+  · Text-Einblendungen: höchstens 3, je höchstens 6 Wörter, mit der Sekunde, ab der sie stehen. Die erste ist der Hook. Ich setze sie danach in Instagram, TikTok oder CapCut drauf.
+  · Musik (nicht bei Cutten, da bleibt nur mein Ton): Stimmung und Tempo in drei Wörtern (z. B. ruhig, warm, langsam). Erinnere mich daran, nur Musik zu nutzen, die ich verwenden darf.
+  · Drehtipps: Ort, Licht, was ich vorher bereitlege und ob mein Gesicht zu sehen ist (so wie in meinem Profil)
+  · Text fürs Titelbild: höchstens 5 Wörter
+- Bei „KI-Bild“ ein fertiges Bild mit Text für Pinterest, Instagram und TikTok:
+  · Such für alle Bilder der Woche EIN Design aus, das zu meinem Profil passt, und nenn es mir: Klar (ruhiges Foto, Titel groß oben auf freier Fläche), Band (Titel in einem farbigen Band quer über die Mitte) oder Rahmen (breiter Rand in meiner Markenfarbe, Titel unten im Rand)
+  · Bild-Prompt zum Kopieren in einem eigenen Codeblock: Hochformat 2:3, Motiv, mein Bildstil und meine Farben, das Design, der genaue Text in Anführungszeichen (höchstens 6 Wörter) mit dem Hinweis „genau so schreiben, keine weiteren Wörter, kein Logo“, Schriftwirkung und eine Schriftfarbe, die sich gut abhebt, natürlich statt Werbefoto
+  · Ein Satz zur Nutzung: Pinterest direkt in 2:3, Instagram auf 4:5 zuschneiden, TikTok als Foto-Beitrag
+- Ein eigener Text für jeden meiner Kanäle. Instagram: 3 bis 5 kurze Zeilen und 3 Hashtags. TikTok: 1 bis 2 Sätze und 3 Hashtags. YouTube: Titel bis 60 Zeichen und 2 Sätze. Pinterest: Titel bis 100 Zeichen und 2 Sätze mit Suchwörtern. Pinterest hat einen eigenen Link am Pin, schreib dort nie „Link im Profil“.
+- Jeder Text endet mit einer Frage oder einem kleinen Auftrag (vor den Hashtags), damit ich ihn direkt kopieren kann
+Zum Schluss, als eigene Antwort nach meinem „weiter“:
+1. Eine kurze Checkliste für die Woche: welche Bilder ich erstelle und wann ich was poste.
+2. Einen Korrektur-Satz für den Bildgenerator, falls ein Wort im Bild falsch geschrieben ist.
+Hat die Woche Videos, dazu:
+3. Eine Drehliste für einen Drehtag, erst die Rohvideos, dann die Szenen, dann Videos zum Cutten. Pro Zeile: Dateiname (genau „Rohvideo 1“ oder „Szene A“, beim Cutten „Mo Erzählvideo“), was man sieht und für welchen Tag. Darunter der Satz „Dreh Rohvideos und Szenen ohne Ton, Erzählvideos mit Ton, und speichere jeden Clip unter genau diesem Namen.“
+4. Die Studio-Liste in einem eigenen Codeblock. Regel: eine Zeile pro Video im Format „Tag | Typ | Clips in dieser Reihenfolge | Länge | Musik“. Beispiel: Mo | Highlight | Szene A, Rohvideo 1, Szene B, Rohvideo 2 | 30 s | fröhlich, schwungvoll, mittel
+5. Den Kasten „Mein Rohmaterial“ in einem eigenen Codeblock: alle Rohvideos mit Nummer und einem Satz, was man sieht, als letzte Zeile „Letzte Szene: Szene …“.
+
+REGELN
+- Erfinde nichts: keine Erlebnisse, Zahlen, Kundinnen, Ergebnisse oder Zitate. Fehlt dir etwas Persönliches, schreib [BITTE ERGÄNZEN: was genau].
+- Bleib bei meiner Stimmprobe. Keine Floskeln, keine verbotenen Wörter.
+- Versprich nichts, was mein Angebot nicht hält.
+- Ist etwas unklar, frag, statt zu raten.
+
+Starte jetzt mit Schritt 1.</pre><div class="unten"><button class="knopf kopie">Prompt kopieren</button><button class="mehr" aria-expanded="false">Ganzen Prompt ansehen</button></div></div>
+  <p class="tipp">Passt es, schreibst du „weiter“. Sonst sagst du, was anders sein soll, zum Beispiel „klingt zu brav“.</p>
+</div></section>
+
+<section class="puder"><div class="in">
+  <div class="kopfzeile"><h2>Dein Marken-Profil <em>bleibt dir</em></h2><p>Die KI gibt es dir in einem Kasten aus. Speichere es in deinen Notizen. Nächste Woche fügst du es nach dem Start-Prompt ein, dann fallen die 8 Fragen weg. Drehst du Videos, gibt sie dir auch den Kasten „Mein Rohmaterial“. Den fügst du mit ein, dann nutzt die KI deine Clips wieder.</p></div>
+  <dl class="profil"><span class="beispiel">Beispiel aus dem Test, gekürzt</span>
+    <div><dt>Thema</dt><dd>Schnelle Feierabendküche</dd></div>
+    <div><dt>Zielgruppe</dt><dd>Berufstätige Mütter</dd></div>
+    <div><dt>Verbotene Wörter</dt><dd>Gamechanger, Mealprep-Queen, lecker</dd></div>
+    <div><dt>Stimmprobe</dt><dd><em>„Mein Kühlschrank hat drei Zucchini und eine halbe Zwiebel angeboten.“</em></dd></div>
+  </dl>
+</div></section>
+
+<section id="beispiele" style="padding-bottom:40px"><div class="in kopfzeile" style="max-width:1040px"><h2>Fünf Karten, <em>fünf fertige Beiträge</em></h2><p style="max-width:36em">So sieht dein Ergebnis aus Schritt 4 aus. Tippe einen Tag an: Die Karte dreht sich, und darunter steht der ganze Beitrag. Beispiel mit dem ausgedachten Thema Feierabendküche. Die markierten Stellen füllst du selbst, denn die KI soll nichts erfinden.</p></div>
+  <div class="band">
+    <button class="karte k1" aria-pressed="false" data-tag="mo"><span class="dreh"><span class="seite vorn"><span>Montag · eigenes Video</span><span class="hook">Heute gibt's Nudeln. Aber nicht die üblichen.</span><span class="drin">Videoplan · Texte für 4 Kanäle</span></span><span class="seite hinten"><b>Das ist drin</b><span>Videoplan: Highlight, 4 Clips, 30 Sekunden</span><span>Text-Einblendungen und Musik-Stimmung</span><span>Drehtipps und Titelbild-Text</span><span>Texte für Instagram, TikTok, YouTube, Pinterest</span><span class="pfeil">Ganzer Beitrag unten ↓</span></span></span></button>
+    <button class="karte k2" aria-pressed="false" data-tag="di"><span class="dreh"><span class="seite vorn"><span>Dienstag · KI-Bild</span><span class="hook">3 Zutaten für müde Abende</span><span class="drin">Fertiges Bild mit Text · Texte</span></span><span class="seite hinten"><b>Das ist drin</b><span>Bild-Prompt zum Kopieren, Hochformat</span><span>Text steht schon im Bild</span><span>Ein Bild für Pinterest, Instagram und TikTok</span><span>Texte für jeden Kanal</span><span class="pfeil">Ganzer Beitrag unten ↓</span></span></span></button>
+    <button class="karte k3" aria-pressed="false" data-tag="mi"><span class="dreh"><span class="seite vorn"><span>Mittwoch · eigenes Video</span><span class="hook">Mein Kühlschrank hat mir ein Angebot gemacht.</span><span class="drin">Videoplan · Texte für 4 Kanäle</span></span><span class="seite hinten"><b>Das ist drin</b><span>Videoplan: Single-Post, ein Clip, 20 Sekunden</span><span>Kleine Geschichte in zwei Einblendungen</span><span>Drehtipps und Titelbild-Text</span><span>Texte für Instagram, TikTok, YouTube, Pinterest</span><span class="pfeil">Ganzer Beitrag unten ↓</span></span></span></button>
+    <button class="karte k4" aria-pressed="false" data-tag="do"><span class="dreh"><span class="seite vorn"><span>Donnerstag · KI-Bild</span><span class="hook">Morgens entscheiden. Abends nur kochen.</span><span class="drin">Fertiges Bild mit Text · Texte</span></span><span class="seite hinten"><b>Das ist drin</b><span>Bild-Prompt zum Kopieren, Hochformat</span><span>Text steht schon im Bild</span><span>Ein Tipp, den man speichern will</span><span>Texte für jeden Kanal</span><span class="pfeil">Ganzer Beitrag unten ↓</span></span></span></button>
+    <button class="karte k5" aria-pressed="false" data-tag="fr"><span class="dreh"><span class="seite vorn"><span>Freitag · KI-Bild</span><span class="hook">Fünf Abendessen, schon ausgedacht.</span><span class="drin">Fertiges Bild mit Text · Angebot</span></span><span class="seite hinten"><b>Das ist drin</b><span>Bild-Prompt zum Kopieren, Hochformat</span><span>Text steht schon im Bild</span><span>Hinweis auf dein Angebot, ehrlich formuliert</span><span>Texte für jeden Kanal</span><span class="pfeil">Ganzer Beitrag unten ↓</span></span></span></button>
+  </div>
+
+  <div class="in">
+    <div class="tage" role="tablist" aria-label="Beitrag wählen"><button role="tab" data-tag="mo" aria-selected="true">Mo</button><button role="tab" data-tag="di" aria-selected="false">Di</button><button role="tab" data-tag="mi" aria-selected="false">Mi</button><button role="tab" data-tag="do" aria-selected="false">Do</button><button role="tab" data-tag="fr" aria-selected="false">Fr</button></div>
+
+    <article class="beitrag" data-tag="mo" role="tabpanel">
+      <p class="art">Montag · eigenes Video · Rezept</p>
+      <h3>15-Minuten-Nudeln mit dem, was noch da ist</h3>
+      <div class="spalten">
+        <div>
+          <h4>Videoplan: Highlight, 30 Sekunden</h4>
+          <p class="fein">Warum Highlight: Ein Rezept in vier schnellen Bildern, auf den Beat geschnitten, ohne Sprache.</p>
+          <ol class="szenen">
+            <li><span class="sek">1 · 6 s</span><b>Clip:</b> Szene A, deine Hand hält eine Packung Nudeln in die Kamera.</li>
+            <li><span class="sek">2 · 8 s</span><b>Clip:</b> Rohvideo 1, Zucchini raspeln, Zwiebel in die Pfanne, daneben kocht das Nudelwasser.</li>
+            <li><span class="sek">3 · 8 s</span><b>Clip:</b> Szene B, Nudeln direkt in die Pfanne, Käse darüber, einmal umrühren.</li>
+            <li><span class="sek">4 · 8 s</span><b>Clip:</b> Rohvideo 2, Teller auf dem Tisch, Kinderhände greifen zu, keine Gesichter.</li>
+          </ol>
+          <h4>Text-Einblendungen</h4>
+          <p>ab 0 s: <b>Heute gibt's Nudeln. Aber anders.</b><br>ab 12 s: <b>15 Minuten, ein Topf weniger</b><br>ab 24 s: <b>Rezept speichern</b><br><mark>[BITTE ERGÄNZEN: deine Mengen]</mark> gehören in den Beitragstext.</p>
+          <h4>Musik</h4>
+          <p>fröhlich, schwungvoll, mittel. Nur Musik, die du nutzen darfst.</p>
+          <h4>Drehtipps</h4>
+          <p>Handy hochkant, Licht vom Fenster, alle Zutaten vorher bereitlegen. Nur deine Hände sind zu sehen, gedreht wird ohne Ton. Titelbild-Text: <b>Nudeln in 15 Minuten</b></p>
+        </div>
+        <div class="kanaele">
+          <h4>Deine Texte</h4>
+          <dl>
+            <dt>Instagram</dt><dd>Heute gibt's Nudeln. Aber nicht die üblichen.<br>Zucchini, halbe Zwiebel, Käse, fertig in 15 Minuten.<br>Was ist euer Retter für müde Abende?<br>#feierabendküche #schnellerezepte #familienessen</dd>
+            <dt>TikTok</dt><dd>Nudeln in 15 Minuten mit dem, was noch im Kühlschrank ist. Was kocht ihr, wenn gar nichts mehr geht? #schnellerezepte #mamaalltag #feierabendküche</dd>
+            <dt>YouTube Shorts</dt><dd><b>Nudeln in 15 Minuten: mit dem, was noch da ist</b><br>Zucchini, Zwiebel, Käse, fertig. Schreib mir dein schnellstes Abendessen in die Kommentare.</dd>
+            <dt>Pinterest</dt><dd><b>Schnelle Zucchini-Nudeln in 15 Minuten: einfaches Abendessen für Familien</b><br>Ein Feierabendrezept mit Zutaten, die meist schon da sind. Merk dir den Pin für den nächsten müden Abend.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="beitrag" data-tag="di" role="tabpanel" hidden>
+      <p class="art">Dienstag · KI-Bild · Tipp</p>
+      <h3>3 Zutaten, die an müden Abenden retten</h3>
+      <div class="spalten">
+        <div>
+          <div class="pin" aria-hidden="true"><span class="pin-titel">3 Zutaten für müde Abende</span><span class="pin-hinweis">Hier kommt dein KI-Bild hin</span></div>
+          <h4>Bild-Prompt mit Text, zum Kopieren</h4>
+          <p class="prompt">Hochformat 2:3. Draufsicht auf einen hellen Holztisch: eine Packung Nudeln, drei Eier in einer kleinen Schale, eine Tüte Tiefkühl-Erbsen. Warmes Abendlicht, Farben Creme, Salbeigrün und warmes Gelb, ruhig und aufgeräumt. Design Klar: oben ein Drittel ruhige, helle Fläche mit dem Text „3 Zutaten für müde Abende“ in großer, eleganter Schrift in Dunkelbraun. Genau so schreiben, keine weiteren Wörter, kein Logo. Natürlich, nicht wie ein Werbefoto.</p>
+          <h4>So nutzt du es</h4>
+          <p>Prompt in ChatGPT oder Gemini einfügen, jedes Wort auf dem Bild prüfen. Pinterest direkt in 2:3, für Instagram auf 4:5 zuschneiden, bei TikTok als Foto-Beitrag hochladen.</p>
+        </div>
+        <div class="kanaele">
+          <h4>Deine Texte</h4>
+          <dl>
+            <dt>Instagram</dt><dd>3 Zutaten, die immer da sein sollten:<br>Nudeln, Eier, Tiefkühlgemüse.<br>Daraus wird fast immer ein Abendessen.<br>Was ist bei euch immer im Haus?<br>#feierabendküche #vorratsküche #familienessen</dd>
+            <dt>TikTok</dt><dd>Mit diesen 3 Zutaten bin ich abends nie aufgeschmissen. Welche ist eure Nummer 4? #vorrat #schnellerezepte #mamaalltag</dd>
+            <dt>Pinterest</dt><dd><b>3 Vorrats-Zutaten für schnelle Abendessen: Nudeln, Eier, Tiefkühlgemüse</b><br>Mit diesem Grundvorrat wird fast jeder Abend zum schnellen Familienessen. Speichere den Pin für deinen nächsten Einkauf.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="beitrag" data-tag="mi" role="tabpanel" hidden>
+      <p class="art">Mittwoch · eigenes Video · Geschichte</p>
+      <h3>Mein Kühlschrank hat mir ein Angebot gemacht</h3>
+      <div class="spalten">
+        <div>
+          <h4>Videoplan: Single-Post, 20 Sekunden</h4>
+          <p class="fein">Warum Single-Post: Ein ruhiger Clip mit Musik reicht, die Geschichte erzählen die Einblendungen und der Beitragstext.</p>
+          <ol class="szenen">
+            <li><span class="sek">1 · 20 s</span><b>Clip:</b> Szene C, Kühlschranktür geht auf, du nimmst drei Zucchini und eine halbe Zwiebel heraus und legst sie auf die Arbeitsfläche.</li>
+          </ol>
+          <h4>Text-Einblendungen</h4>
+          <p>ab 0 s: <b>Mein Kühlschrank hat ein Angebot.</b><br>ab 12 s: <b>Angebot angenommen</b></p>
+          <h4>Musik</h4>
+          <p>ruhig, warm, langsam. Nur Musik, die du nutzen darfst.</p>
+
+          <h4>Drehtipps</h4>
+          <p>Das Kühlschranklicht reicht für die erste Szene. Vorher kurz aufräumen, nur die drei Zutaten sollen ins Auge fallen. Titelbild-Text: <b>Angebot angenommen</b></p>
+        </div>
+        <div class="kanaele">
+          <h4>Deine Texte</h4>
+          <dl>
+            <dt>Instagram</dt><dd>Mein Kühlschrank hat mir ein Angebot gemacht.<br>Drei Zucchini, eine halbe Zwiebel.<br>Angebot angenommen.<br>Was hat eurer heute im Angebot?<br>#resteküche #feierabendküche #mamaalltag</dd>
+            <dt>TikTok</dt><dd>Erst schauen, was da ist, dann entscheiden. Was war euer bestes Reste-Gericht? #resteküche #kochenmitkindern #schnellerezepte</dd>
+            <dt>YouTube Shorts</dt><dd><b>Kühlschrank leer? Erst schauen, dann kochen</b><br>Aus drei Zucchini und einer halben Zwiebel wird ein Abendessen. Was kochst du aus Resten?</dd>
+            <dt>Pinterest</dt><dd><b>Resteküche mit Zucchini: schnelles Abendessen aus dem, was da ist</b><br>Eine einfache Idee für Abende, an denen der Kühlschrank fast leer ist. Merk dir den Pin für die nächste Resteküche.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="beitrag" data-tag="do" role="tabpanel" hidden>
+      <p class="art">Donnerstag · KI-Bild · Tipp</p>
+      <h3>Morgens entscheiden, abends nur kochen</h3>
+      <div class="spalten">
+        <div>
+          <div class="pin p2" aria-hidden="true"><span class="pin-titel">Morgens entscheiden. Abends nur kochen.</span><span class="pin-hinweis">Hier kommt dein KI-Bild hin</span></div>
+          <h4>Bild-Prompt mit Text, zum Kopieren</h4>
+          <p class="prompt">Hochformat 2:3. Kühlschranktür in einer hellen Küche am Morgen, ein leerer Notizzettel mit einem Magneten, daneben auf der Arbeitsfläche eine Kaffeetasse. Weiches Morgenlicht, Farben Creme, Salbeigrün und warmes Gelb. Design Klar: oben ein Drittel ruhige, helle Fläche mit dem Text „Morgens entscheiden. Abends nur kochen.“ in großer, eleganter Schrift in Dunkelbraun. Genau so schreiben, keine weiteren Wörter, kein Logo, der Zettel bleibt leer. Natürlich, nicht wie ein Werbefoto.</p>
+          <h4>So nutzt du es</h4>
+          <p>Prompt in ChatGPT oder Gemini einfügen, jedes Wort auf dem Bild prüfen. Pinterest direkt in 2:3, für Instagram auf 4:5 zuschneiden, bei TikTok als Foto-Beitrag hochladen.</p>
+        </div>
+        <div class="kanaele">
+          <h4>Deine Texte</h4>
+          <dl>
+            <dt>Instagram</dt><dd>Müde heimkommen und dann erst überlegen?<br>Lieber morgens beim Kaffee entscheiden.<br>Abends muss dein Feierabend-Ich nur noch kochen.<br>Wann entscheidet ihr, was es gibt?<br>#feierabendküche #familienorganisation #mamaalltag</dd>
+            <dt>TikTok</dt><dd>Mein kleinster Trick gegen Feierabend-Stress: morgens entscheiden, was es abends gibt. Probiert ihr's diese Woche? #mamaalltag #essensplanung #feierabend</dd>
+            <dt>Pinterest</dt><dd><b>Essensplanung für Familien: morgens entscheiden, abends entspannt kochen</b><br>Ein einfacher Trick gegen Stress am Abend. Speichere den Pin als Erinnerung für deine Woche.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="beitrag" data-tag="fr" role="tabpanel" hidden>
+      <p class="art">Freitag · KI-Bild · Angebot</p>
+      <h3>Fünf Abendessen, schon ausgedacht</h3>
+      <div class="spalten">
+        <div>
+          <div class="pin p3" aria-hidden="true"><span class="pin-titel">Fünf Abendessen, schon ausgedacht.</span><span class="pin-hinweis">Hier kommt dein KI-Bild hin</span></div>
+          <h4>Bild-Prompt mit Text, zum Kopieren</h4>
+          <p class="prompt">Hochformat 2:3. Draufsicht auf einen hellen Küchentisch mit einem leeren Wochenplaner-Blatt, einem Stift und einer Schale Obst. Warmes Licht, Farben Creme, Salbeigrün und warmes Gelb, aufgeräumt und ruhig. Design Klar: oben ein Drittel ruhige, helle Fläche mit dem Text „Fünf Abendessen, schon ausgedacht.“ in großer, eleganter Schrift in Dunkelbraun. Genau so schreiben, keine weiteren Wörter, kein Logo, das Blatt bleibt leer. Natürlich, nicht wie ein Werbefoto.</p>
+          <h4>So nutzt du es</h4>
+          <p>Prompt in ChatGPT oder Gemini einfügen, jedes Wort auf dem Bild prüfen. Pinterest direkt in 2:3, mit dem Link zu deinem Angebot am Pin. Für Instagram auf 4:5 zuschneiden, bei TikTok als Foto-Beitrag hochladen.</p>
+        </div>
+        <div class="kanaele">
+          <h4>Deine Texte</h4>
+          <dl>
+            <dt>Instagram</dt><dd>Fünf Abendessen, schon ausgedacht.<br>Mein Wochenplan als PDF, kostenlos.<br>Einmal weniger grübeln.<br>Du findest ihn hier: <mark>[BITTE ERGÄNZEN: Download-Ort]</mark><br>#wochenplan #feierabendküche #familienessen</dd>
+            <dt>TikTok</dt><dd>Fünf Abendessen für die Woche, fertig geplant. Den Plan gibt's kostenlos: <mark>[BITTE ERGÄNZEN: Download-Ort]</mark> #wochenplan #essensplanung #mamaalltag</dd>
+            <dt>Pinterest</dt><dd><b>Wochenplan Abendessen: 5 schnelle Familiengerichte zum Ausdrucken</b><br>Fünf einfache Abendessen für eine entspannte Woche. Hol dir den kostenlosen Plan über den Link.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="puder"><div class="in">
+  <h2>Vom Text <em>zum Beitrag</em></h2>
+  <div class="zwei">
+    <div><h3>Eigenes Video</h3><p>Arbeite die Drehliste ab: alles im Hochformat, jeden Clip unter dem Namen aus der Liste speichern. Dann im kostenlosen <a href="../../werkzeuge/video-studio/">Video-Studio</a> den Typ aus deiner Studio-Liste wählen (Single-Post, Highlight oder Cutten), die Clips in dieser Reihenfolge auswählen, Musik und Logo dazu. Die Text-Einblendungen setzt du danach in Instagram, TikTok oder CapCut drauf, sie stehen schon im Videoplan.</p><p class="fein">Nutze nur Musik, die du verwenden darfst.</p></div>
+    <div><h3>KI-Bild</h3><ol><li>Bild-Prompt in ChatGPT oder Gemini einfügen. Beide erstellen auch kostenlos Bilder, aber nur in begrenzter Zahl. Claude erstellt keine Bilder, schreibt dir aber die Prompts.</li><li>Jedes Wort auf dem Bild lesen. Ist etwas falsch geschrieben, schick den Korrektur-Satz aus deinem Chat hinterher.</li><li>Bild herunterladen und posten.</li></ol><p class="fein">Klappt die Schrift nach zwei Versuchen nicht, lass sie weg und setz den Text selbst drauf, zum Beispiel in Canva.</p><p class="fein">Wirkt ein KI-Bild wie ein echtes Foto, kennzeichne es beim Posten als KI-Inhalt.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Deine Werkzeuge, kostenlos</h3>
+  <div class="wz">
+    <a href="../../werkzeuge/video-studio/"><b>Video-Studio</b><span>Single-Post mit Musik, Highlight auf dem Beat oder ein langes Video in kurze Teile geschnitten, jeweils mit deinem Logo. Kostenlos, deine Dateien bleiben bei dir.</span><span class="los">Zum Video-Studio →</span></a>
+  </div>
+  <a class="wechsel" style="margin-top:20px" href="../monat-content/">Du planst lieber monatlich? Zum Monatsplan mit 20 Beiträgen</a>
+</div></section>
+
+<section class="dunkel finale" id="playbook"><canvas id="staub2" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div class="in" style="position:relative">
+  <h2>Deine Videos sind fertig. <em>Musst du jetzt wirklich dreimal hochladen?</em></h2>
+  <p class="lead">YouTube öffnen, hochladen, Titel einfügen. TikTok öffnen, hochladen, Text einfügen. Instagram öffnen, und wieder von vorn. Bei jedem einzelnen Video.</p>
+  <div class="demo">
+    <div><button class="schalter" role="switch" aria-checked="false"><i></i><span>Einplanen/span></button><p class="fein" style="margin-top:8px">Probier es aus. Das ist nur eine Vorschau, hier wird nichts gepostet.</p></div>
+    <div><div class="kanal">YouTube<span>Offen</span></div><div class="kanal">TikTok<span>Offen</span></div><div class="kanal">Instagram<span>Offen</span></div></div>
+  </div>
+  <div class="zwei">
+    <div><h3>Das Playbook „Einmal planen, überall posten“</h3><ul class="drin"><li>Der fertige Ablauf für Make (ein Dienst, der Abläufe automatisch erledigt) als Datei zum Importieren</li><li>Die passende Tabelle: Das Datum bestimmt, wann gepostet wird, mit „Pause“ hältst du einen Beitrag an</li><li>Eine Anleitung Schritt für Schritt, ohne Vorwissen</li><li>Hilfe für die häufigsten Fehler</li></ul></div>
+    <div><h3>Gut zu wissen</h3><p>Der Ablauf ist für Videos im Hochformat gemacht. Du brauchst Konten bei Make, Google, Dropbox und PostPeer und ein Instagram-Business- oder Creator-Konto. Bei den Diensten können Kosten anfallen.</p><p>Die Einrichtung machst du einmal selbst. Beim Test startet YouTube privat und TikTok nur für dich sichtbar. Instagram postet schon beim Testlauf öffentlich.</p></div>
+  </div>
+  <p class="preis">47 €</p><!-- ENTWURF: Preis noch nicht freigegeben -->
+  <a class="knopf" href="#vormerken" data-vormerken="pb1">Ja, ich will nur noch einmal planen</a><!-- PLATZHALTER: führt vorerst zur Vormerkliste (Coming soon) -->
+</div></section>
+
+<section id="live-kurs"><div class="in">
+  <h2>Lieber <em>gemeinsam lernen?</em></h2>
+  <p class="lead">Vier Abende live, höchstens 10 Frauen, deine eigenen Aufgaben aus Job, Familie und Haushalt. Auf der Warteliste sicherst du dir den Vorteilspreis von 197 € für die erste Runde.</p>
+  <a class="knopf" style="margin-top:22px" href="../../kurs/">Zum Live-Kurs</a>
+</div></section>
+
+<footer><div class="in">
+  <p><b>Die KI-Abkürzung</b>, für Frauen mit vollem Alltag. ki-abkuerzung.de</p>
+  <p>Alle genannten Marken gehören ihren Inhabern. Keine Verbindung zu Anthropic, OpenAI, Google, Canva, Pinterest, Meta, TikTok, Make, Dropbox oder PostPeer.</p>
+  <!-- PLATZHALTER: Impressum/Datenschutz vor Veröffentlichung --><p><a href="../../impressum/">Impressum</a> · <a href="../../datenschutz/">Datenschutz</a></p>
+</div></footer>
+
+<script>
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Fortschritt
+const leiste=$('.leiste');addEventListener('scroll',()=>{const h=document.documentElement;leiste.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+// Chat
+const reden=[
+ [['ki','Frage 1 von 8: Worüber postest du?'],['du','Schnelle Feierabendküche, einfache Gerichte unter 20 Minuten'],['ki','Schnelle Gerichte unter 20 Minuten für den Feierabend, das ist ein klares Thema.'],['ki','Frage 2 von 8: Wen willst du erreichen, und was beschäftigt diese Menschen?']],
+ [['ki','Hier sind 8 Ideen. Der Stern zeigt meine 5 Favoriten.'],['ki','★ Nudeln. Wieder. Und warum das völlig okay ist.'],['ki','★ Was bietet dein Kühlschrank heute an?'],['ki','Antworte mit 5 Nummern oder nur mit „weiter“.'],['du','weiter']],
+ [['ki','Montag: Nudeln. Wieder. (Eigenes Video)'],['ki','Dienstag: Was bietet dein Kühlschrank heute an? (KI-Bild)'],['ki','Mittwoch: Drei Zucchini und eine halbe Zwiebel (Eigenes Video)'],['ki','Passt das, oder soll ich etwas ändern?'],['du','weiter']],
+ [['ki','Dienstag, Text auf dem Bild: Was bietet euer Kühlschrank heute an?'],['ki','Instagram: Kühlschrank auf, kurze Bestandsaufnahme. Meiner hatte schon drei Zucchini und eine halbe Zwiebel im Angebot. Was ist es bei euch?'],['ki','Pinterest: Was koche ich heute? Schau, was dein Kühlschrank anbietet']]
+];
+const tabs=$$('.schritt'),msgs=$('.msgs');
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===t));$('.schritte').style.setProperty('--f',i/3);
+  msgs.replaceChildren(...reden[i].map(([w,s],n)=>{const d=document.createElement('div');d.className='msg '+w;d.textContent=s;d.style.animationDelay=n*.13+'s';return d}));
+}));
+// Karten
+const zeigeTag=t=>{$$('.beitrag').forEach(b=>b.hidden=b.dataset.tag!==t);$$('.tage button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tag===t))};
+$$('.karte').forEach(k=>k.addEventListener('click',()=>{const an=k.getAttribute('aria-pressed')!=='true';k.setAttribute('aria-pressed',an);if(an)zeigeTag(k.dataset.tag)}));
+$$('.tage button').forEach(b=>b.addEventListener('click',()=>zeigeTag(b.dataset.tag)));
+// Goldfunken
+function funken(x,y){if(ruhig)return;for(let i=0;i<16;i++){const f=document.createElement('i');f.className='funkel';f.style.left=x+'px';f.style.top=y+'px';document.body.append(f);const a=Math.random()*6.28,r=40+Math.random()*90;f.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(.2)`,opacity:0}],{duration:900,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>f.remove()}}
+const mitte=e=>{const r=e.getBoundingClientRect();funken(r.left+r.width/2,r.top+r.height/2)};
+// Prompt
+const rolle=$('.rolle'),kopie=$('.kopie'),mehr=$('.mehr');
+mehr.onclick=()=>{const a=rolle.classList.toggle('auf');mehr.setAttribute('aria-expanded',a);mehr.textContent=a?'Weniger zeigen':'Ganzen Prompt ansehen'};
+kopie.onclick=async()=>{const pre=$('pre',rolle);let ok=false;try{await navigator.clipboard.writeText(pre.textContent);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}
+ kopie.textContent=ok?'Kopiert':'Markiert, bitte kopieren';if(ok)mitte(kopie);setTimeout(()=>kopie.textContent='Prompt kopieren',2400)};
+// Planungs-Vorschau
+const sw=$('.schalter');let uhr=[];sw.onclick=()=>{const an=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',an);$('span',sw).textContent=an?'Eingeplant':'Einplanen';uhr.forEach(clearTimeout);uhr=[];
+ $$('.kanal').forEach((k,i)=>{const st=$('span',k);if(!an){k.classList.remove('fertig');st.textContent='Offen'}else uhr.push(setTimeout(()=>{k.classList.add('fertig');st.textContent='Hochgeladen';mitte(st)},ruhig?0:350+i*480))})};
+// Goldstaub, reagiert auf Finger und Maus
+function staub(c){const x=c.getContext('2d'),box=c.parentElement;let w,h,p=[],zx=-999,zy=-999,lauf=false;
+ const mass=()=>{const d=Math.min(devicePixelRatio||1,2);w=box.clientWidth;h=box.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);p=Array.from({length:Math.min(70,w/8)},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*2.3,v:.12+Math.random()*.35,t:Math.random()*6.28}));mal()};
+ const mal=()=>{x.clearRect(0,0,w,h);for(const s of p){s.t+=.02;s.y-=s.v;s.x+=Math.sin(s.t)*.3;const dx=s.x-zx,dy=s.y-zy,e=Math.hypot(dx,dy);if(e<90&&e>0){s.x+=dx/e*2;s.y+=dy/e*2}if(s.y<-5){s.y=h+5;s.x=Math.random()*w}x.globalAlpha=.25+.45*Math.abs(Math.sin(s.t));x.fillStyle='#D29A61';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}};
+ const los=()=>{if(!lauf)return;mal();requestAnimationFrame(los)};
+ box.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();zx=e.clientX-r.left;zy=e.clientY-r.top});box.addEventListener('pointerleave',()=>{zx=zy=-999});
+ new ResizeObserver(mass).observe(box);mass();
+ if(!ruhig)new IntersectionObserver(([e])=>{const war=lauf;lauf=e.isIntersecting;if(lauf&&!war)los()}).observe(box)}
+staub($('#staub'));staub($('#staub2'));
+</script>
+<!-- PLATZHALTER: Vormerkliste im Testmodus. Später durch Brevo ersetzen, je Produkt eigene Liste oder eigenes Merkmal (pb1 / pb2), damit getrennt gezählt wird. -->
+<style>
+.vm{--vm-bg:#F7EFE6;--vm-text:#3A2A20;--vm-leise:#725B4C;--vm-kupfer:#8C5228;--vm-hell:#F0BD82;--vm-honig:#D29A61;--vm-dunkel:#2E211A;
+  border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;border-radius:28px 28px 0 0;background:var(--vm-bg);color:var(--vm-text);font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 -20px 60px rgba(46,33,26,.35)}
+.vm::backdrop{background:rgba(46,33,26,.55);backdrop-filter:blur(3px)}
+.vm[open]{animation:vmauf .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vmauf{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.vm form{display:grid;gap:14px;padding:26px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.vm .zu{justify-self:end;width:44px;height:44px;margin:-10px -6px -14px 0;border:0;border-radius:50%;background:rgba(140,82,40,.1);color:var(--vm-text);font-size:24px;line-height:1;cursor:pointer}
+.vm .bald{justify-self:start;border:1px solid var(--vm-honig);color:var(--vm-kupfer);border-radius:99px;padding:3px 14px;font-weight:600;font-size:15px}
+.vm h2{font:600 34px/1.08 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:-.01em}
+.vm h2 em{font-style:italic;font-weight:500;color:var(--vm-kupfer)}
+.vm p{margin:0;font-size:17px;line-height:1.55}
+.vm label{font-weight:600;font-size:15px}
+.vm input[type=email]{width:100%;min-height:52px;margin-top:6px;border:1px solid rgba(140,82,40,.35);border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;background:#FFFAF4;color:var(--vm-text)}
+.vm .haekchen{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:16px;line-height:1.45;cursor:pointer}
+.vm .haekchen input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--vm-kupfer)}
+.vm .fein{font-size:14px;color:var(--vm-leise)}
+.vm .fein a{color:var(--vm-kupfer)}
+.vm button[type=submit]{min-height:56px;border:0;border-radius:99px;font:700 17px Figtree,system-ui,sans-serif;color:var(--vm-dunkel);background:linear-gradient(120deg,var(--vm-hell),var(--vm-honig) 45%,var(--vm-hell));cursor:pointer}
+.vm .meldung{font-weight:600;color:var(--vm-kupfer)}
+.vm :focus-visible{outline:3px solid var(--vm-honig);outline-offset:2px}
+@media (min-width:600px){.vm{margin:auto;border-radius:28px}.vm form{padding:32px 30px}}
+@media (prefers-reduced-motion:reduce){.vm[open]{animation:none}}
+</style>
+<dialog class="vm" id="vormerken" aria-labelledby="vm-titel">
+  <form method="dialog" novalidate>
+    <button class="zu" type="button" aria-label="Schließen">×</button>
+    <span class="bald">Kommt bald</span>
+    <h2 id="vm-titel">Das Playbook <em id="vm-name">„Einmal planen, überall posten“</em> ist bald da</h2>
+    <p>Wir legen gerade letzte Hand an. Trag dich ein, dann erfährst du als Erste, wenn es verfügbar ist.</p>
+    <div><label for="vm-mail">Deine E-Mail-Adresse</label><input type="email" id="vm-mail" name="email" autocomplete="email" required placeholder="du@beispiel.de"></div>
+    <label class="haekchen"><input type="checkbox" id="vm-ok" name="einwilligung" required><span id="vm-text">Sag mir als Erste Bescheid, wenn das Playbook für 47 € verfügbar ist.</span></label>
+    <p class="fein">Ich schreibe dir nur zu diesem Playbook und werte aus, ob du die E-Mails öffnest und Links anklickst. Abmelden geht jederzeit. Mehr in meiner <a href="../../datenschutz/">Datenschutzerklärung</a>.</p>
+    <button type="submit">Vormerken</button>
+    <p class="meldung" id="vm-meldung" aria-live="polite" hidden></p>
+  </form>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('vormerken');if(!d)return;
+ const P={pb1:{name:'„Einmal planen, überall posten“',text:'Sag mir als Erste Bescheid, wenn das Playbook für 47 € verfügbar ist.'},
+          pb2:{name:'„LinkedIn-Autopilot“',text:'Sag mir als Erste Bescheid, wenn das Playbook zum Einführungspreis von 47 € verfügbar ist.'}};
+ const f=d.querySelector('form'),m=d.querySelector('#vm-meldung');
+ document.querySelectorAll('[data-vormerken]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const p=P[a.dataset.vormerken];
+  d.dataset.produkt=a.dataset.vormerken;d.querySelector('#vm-name').textContent=p.name;d.querySelector('#vm-text').textContent=p.text;f.reset();m.hidden=true;
+  if(d.showModal)d.showModal();else d.setAttribute('open','');}));
+ d.querySelector('.zu').onclick=()=>d.close?d.close():d.removeAttribute('open');
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ f.addEventListener('submit',e=>{e.preventDefault();
+  if(!f.checkValidity()){m.textContent='Bitte E-Mail-Adresse eintragen und das Häkchen setzen.';m.hidden=false;return}
+  m.textContent='Danke, du bist vorgemerkt! (Testmodus: Es wurde nichts gesendet.)';m.hidden=false;f.reset();
+  // PLATZHALTER: hier später an Brevo senden, Liste/Merkmal = d.dataset.produkt
+ });})();
+</script>
+</body>
+</html>

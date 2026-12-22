@@ -1,0 +1,30 @@
+# Die KI-Abkürzung – alle Suchmaschinen und KI-Assistenten dürfen die öffentlichen Seiten lesen
+User-agent: *
+Allow: /
+Disallow: /danke/
+
+# KI-Suche ausdrücklich erlaubt (GEO)
+User-agent: GPTBot
+Allow: /
+Disallow: /danke/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /danke/
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://ki-abkuerzung.de/sitemap.xml

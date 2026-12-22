@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video-Studio: Single-Post, Highlight auf dem Beat und Cutten | Die KI-Abkürzung</title>
+<meta name="description" content="Kostenloses Video-Studio im Browser: aus deinen Rohvideos Single-Posts mit Musik und Logo, Highlights auf dem Beat geschnitten oder ein langes Video in kurze Teile gecuttet. Deine Dateien bleiben auf deinem Gerät.">
+<meta name="author" content="Die KI-Abkürzung">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f7efe6">
+<link rel="canonical" href="https://ki-abkuerzung.de/werkzeuge/video-studio/">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+:root{
+  --creme:#F7EFE6; --puder:#EEDDD0; --weiss:#FFFAF4; --espresso:#2E211A; --mokka:#4A372B;
+  --text:#3A2A20; --leise:#725B4C; --kupfer:#8C5228; --gold:#D29A61; --goldhell:#F0BD82; --linie:rgba(140,82,40,.22);
+  --gut:#3f7a4a;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--text);font:400 17px/1.6 var(--body);overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(46px,12vw,88px)}
+h2{font-size:clamp(30px,7vw,42px);margin-bottom:6px}
+em{font-style:italic;font-weight:500;color:var(--kupfer)}
+a{color:var(--kupfer)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+.in{max-width:760px;margin:0 auto;padding-inline:20px}
+.hidden{display:none!important}
+
+/* Kopf und Einstieg */
+.kopf{position:sticky;top:0;z-index:15;background:rgba(255,250,244,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
+.kopf .in{display:flex;align-items:center;gap:10px;padding-block:12px;max-width:1120px}
+.kopf .marke{display:inline-flex;align-items:center;gap:10px;color:var(--espresso);text-decoration:none}
+.kopf svg{width:34px;height:34px}
+.kopf b{font:600 23px/1 var(--display)}
+.kopf nav{display:none;gap:26px;margin-left:auto;font-size:15px}
+.kopf nav a{color:var(--leise);text-decoration:none}
+@media(min-width:760px){.kopf nav{display:flex}}
+.hero{background:radial-gradient(120% 70% at 85% 0%,#F3D9BF 0%,transparent 60%),radial-gradient(90% 60% at 0% 100%,var(--puder),transparent 70%),var(--creme);padding:64px 0 34px}
+.lead{font-size:19px;max-width:34em;margin:18px 0 18px}
+.fakten{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600;font-size:16px}
+.fakten span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:2px}
+
+/* Karten */
+main{padding:10px 0 70px}
+.card{background:var(--weiss);border:1px solid var(--linie);border-radius:24px;padding:22px 20px;margin-top:18px;box-shadow:0 18px 40px -30px rgba(46,33,26,.45)}
+.nr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--espresso);color:var(--goldhell);font:600 20px/1 var(--display);margin-right:8px;vertical-align:4px}
+.hint{font-size:15px;color:var(--leise);margin:4px 0 12px}
+label.t{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--linie);border-radius:12px;background:#fff;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--kupfer)}
+input[type=radio],input[type=checkbox]{accent-color:var(--kupfer)}
+select{display:block;width:100%;padding:10px 12px;border:1px solid var(--linie);border-radius:12px;background:#fff}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";color:var(--kupfer)}
+details[open] summary::before{content:"– "}
+.col h3,.card h3.klein{font:600 24px/1.1 var(--display);margin:14px 0 8px;color:var(--espresso)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.grid2,#jobs{grid-template-columns:1fr!important}}
+fieldset.plain{border:0;padding:0;margin:0;min-width:0}
+fieldset.plain:disabled{opacity:.45}
+
+/* Knöpfe */
+button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;width:100%;padding:12px 24px;border-radius:999px;border:0;background:linear-gradient(120deg,var(--goldhell),var(--gold) 45%,var(--goldhell));background-size:220% 100%;color:var(--espresso);font-weight:700;font-size:17px;cursor:pointer;transition:background-position .4s;margin-top:14px}
+button:hover{background-position:100% 0}
+button:disabled{opacity:.5;cursor:default}
+button.sec{min-height:44px;background:transparent;border:1px solid var(--kupfer);color:var(--kupfer);font-size:15px;font-weight:600;padding:8px 15px;margin-top:10px}
+button.x,button.trash{width:auto;min-height:0;margin:0;border:1px solid var(--linie);background:#fff;border-radius:10px;padding:3px 9px;font-size:14px;font-weight:500;color:var(--leise)}
+button.trash{font-size:16px}
+
+/* Kacheln zum Hochladen */
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border:2px dashed var(--gold);border-radius:16px;background:#fff;font-weight:600;font-size:16px;color:var(--kupfer);cursor:pointer;text-align:center;padding:14px 10px;width:100%;margin:0}
+button.tile{background:#fff;border:2px dashed var(--gold);color:var(--kupfer);border-radius:16px;min-height:96px;font-size:16px;font-weight:600}
+.tile:hover{border-color:var(--kupfer)}
+.tile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tile .ic{font-size:24px;line-height:1}
+.tile small{font-weight:500;color:var(--leise);font-size:13px}
+button.tile:disabled{opacity:.45;cursor:not-allowed}
+
+/* Schalter (die 3 Typen, Längen) */
+.output-mode{border:0;padding:0;margin:12px 0 16px;min-width:0}
+.output-mode legend{font-size:15px;font-weight:600;margin-bottom:6px;padding:0}
+.output-mode:disabled{opacity:.55}
+.mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--linie);border-radius:999px;background:var(--creme);margin-top:8px}
+.mode-switch label{position:relative;cursor:pointer;text-align:center}
+.mode-switch input{position:absolute;opacity:0}
+.mode-switch span{display:block;padding:10px 4px;border-radius:999px;font-weight:600;font-size:15px}
+.mode-switch input:checked+span{background:var(--espresso);color:var(--weiss)}
+.mode-switch input:focus-visible+span{outline:3px solid var(--gold)}
+#hlDuration .mode-switch{grid-template-columns:repeat(4,minmax(0,1fr))}
+.typen{display:grid;gap:8px;margin-top:12px}
+@media(min-width:560px){.typen{grid-template-columns:repeat(3,1fr)}}
+.typen div{border:1px solid var(--linie);border-radius:14px;padding:10px 12px;background:#fff;font-size:14px;color:var(--leise);line-height:1.45}
+.typen b{display:block;font:600 21px/1.1 var(--display);color:var(--espresso);margin-bottom:3px}
+#modeHint{font-weight:600;color:var(--kupfer)}
+
+/* Listen */
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--linie);border-radius:12px;background:#fff;font-size:15px}
+.item span{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.item img{height:32px;max-width:80px;object-fit:contain;background:repeating-conic-gradient(#e8ddd2 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:4px}
+.varpick{display:flex;gap:18px;margin:4px 0 10px;font-size:15px;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--leise);margin-right:6px;vertical-align:-1px}
+.dot.on{background:var(--gut);border-color:var(--gut)}
+.fname{font-family:ui-monospace,Consolas,monospace;font-size:14px;padding:10px;border:1px dashed var(--linie);border-radius:10px;overflow-wrap:anywhere}
+
+/* Videos */
+#jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.job{border:1px solid var(--linie);border-radius:18px;padding:14px;background:#fff}
+.job.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(210,154,97,.25)}
+.jobhead{display:flex;gap:10px;align-items:center}
+.jobhead canvas{width:64px;height:96px;object-fit:cover;border-radius:10px;background:var(--espresso);flex:none;cursor:pointer}
+.jobhead .meta{flex:1;min-width:0}
+.jobhead .nm{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.jobhead .st{font-size:13px;color:var(--leise);margin-top:4px}
+.job label.t{margin:10px 0 4px;font-size:13px}
+.job .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.job .row input{width:90px}
+.trim{margin-top:10px;padding:8px 10px;border:1px dashed var(--gold);border-radius:12px;background:var(--weiss)}
+.trim .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--leise);margin-top:4px}
+.trim b{color:var(--text)}
+
+canvas#prev{width:100%;max-height:360px;object-fit:contain;border-radius:18px;background:var(--espresso);margin-top:12px;display:block}
+progress{width:100%;height:12px;margin-top:12px;accent-color:var(--kupfer)}
+#status{margin-top:10px;font-weight:600}
+video{width:100%;max-height:70vh;border-radius:16px;margin-top:12px;background:#000}
+.done-list a{display:block;padding:4px 0;font-weight:600;overflow-wrap:anywhere}
+
+.dunkel{background:var(--espresso);color:var(--creme);padding:56px 0;margin-top:20px}
+.dunkel h2{color:var(--weiss)}
+.dunkel ol{padding-left:22px}
+.dunkel li{margin:8px 0}
+footer{padding:30px 0;font-size:14px;color:var(--leise)}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="in">
+  <a class="marke" href="../../"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31C9 8 23 6 19 18S7 28 17 29 33 20 35 9" stroke="#B79C88" stroke-width="1.6"/><path d="M5 31C15 27 27 18 35 9" stroke="#D29A61" stroke-width="3.4" stroke-linecap="round"/></svg>
+  <b>Die KI-Abkürzung</b></a>
+  <nav aria-label="Seitenbereiche"><a href="../../">Startseite</a><a href="../../gratis/">Alle Gratis-Anleitungen</a><a href="#neu">Neue Videos</a><a href="#anleitung">So geht's</a></nav>
+</div></header>
+
+<div class="hero"><div class="in">
+  <h1>Video-Studio, <em>drei Wege zum fertigen Video</em></h1>
+  <p class="lead">Rohvideos rein, Typ wählen, fertig. Als Single-Post mit Musik und Logo, als Highlight auf dem Beat geschnitten, oder ein langes Video in kurze Teile gecuttet.</p>
+  <div class="fakten"><span>Läuft im Browser</span><span>Deine Dateien bleiben auf deinem Gerät</span></div>
+</div></div>
+
+<main><div class="in">
+
+  <section class="card">
+    <details id="mediathekBox">
+      <summary>Mediathek: Logos, Lieder, Rubriken (einmal einrichten)</summary>
+      <p class="hint" style="margin-top:10px">Bleibt in diesem Browser gespeichert. Nichts wird hochgeladen.</p>
+      <div class="grid2">
+        <div class="col">
+          <h3>Logos</h3>
+          <label class="tile"><span class="ic">🖼️</span>Logo hochladen<small>PNG ohne Hintergrund</small><input type="file" id="logoFile" accept="image/*" multiple></label>
+          <div class="list" id="logoList"></div>
+        </div>
+        <div class="col">
+          <h3>Lieder</h3>
+          <label class="tile"><span class="ic">🎵</span>Lied hochladen<small>MP3</small><input type="file" id="songFile" accept="audio/*" multiple></label>
+          <div class="list" id="songList"></div>
+        </div>
+      </div>
+      <label class="t" for="kurse">Rubriken (durch Komma getrennt, z. B. deine Content-Säulen)</label>
+      <input type="text" id="kurse">
+      <label class="t" for="themen">Themen (durch Komma getrennt, neue kommen automatisch dazu)</label>
+      <input type="text" id="themen">
+      <datalist id="themenList"></datalist>
+    </details>
+  </section>
+
+  <section class="card" id="fsBox">
+    <details id="ordnerBox">
+      <summary>Ordner einrichten: Dropbox oder Google Drive</summary>
+      <p class="hint" style="margin-top:10px">Nur am PC mit Chrome oder Edge. Am Handy über die Dropbox-App möglich.</p>
+      <div class="varpick">
+        <label><input type="radio" name="fsvar" value="dropbox" checked> Dropbox</label>
+        <label><input type="radio" name="fsvar" value="drive"> Google Drive</label>
+      </div>
+      <div class="grid2">
+        <div class="col">
+          <h3>Dropbox</h3>
+          <p class="hint" id="fsInfo_dropbox"></p>
+          <button id="pickRaw_dropbox" class="sec" type="button">Ordner „Rohvideos“ wählen</button>
+          <button id="pickOut_dropbox" class="sec" type="button">Ordner „Videos – Eingang“ wählen</button>
+          <button id="reset_dropbox" class="sec" type="button" style="font-size:13px">Importliste zurücksetzen</button>
+        </div>
+        <div class="col">
+          <h3>Google Drive</h3>
+          <p class="hint" id="fsInfo_drive"></p>
+          <button id="pickRaw_drive" class="sec" type="button">Ordner „Rohvideos“ wählen</button>
+          <button id="pickOut_drive" class="sec" type="button">Ordner „Videos – Eingang“ wählen</button>
+          <button id="reset_drive" class="sec" type="button" style="font-size:13px">Importliste zurücksetzen</button>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:10px">„Importliste zurücksetzen“ nur nötig, wenn der Ordner „Rohvideos“ geleert und neu befüllt wurde. Dateien werden nicht gelöscht.</p>
+    </details>
+  </section>
+
+  <section class="card" id="neu">
+    <h2><span class="nr">1</span>Was soll entstehen?</h2>
+    <fieldset id="mode" class="output-mode" style="margin:0">
+      <legend class="hidden">Ausgabe</legend>
+      <div class="mode-switch">
+        <label><input type="radio" name="output" value="single" checked><span>Single-Post</span></label>
+        <label><input type="radio" name="output" value="highlight"><span>Highlight</span></label>
+        <label><input type="radio" name="output" value="split"><span>Cutten</span></label>
+      </div>
+    </fieldset>
+    <p class="hint" id="modeHint" style="margin:12px 0 0"></p>
+    <div class="typen">
+      <div><b>Single-Post</b>Ein Rohvideo wird ein Post. Musik, Logo und Rubrik pro Video.</div>
+      <div><b>Highlight</b>Beste Szenen aus mehreren Videos, auf dem Beat geschnitten.</div>
+      <div><b>Cutten</b>Ein langes Video wird in kurze Teile zerlegt. Originalton bleibt.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="nr">2</span>Videos auswählen</h2>
+    <div class="grid2" style="margin-top:12px">
+      <label class="tile"><span class="ic">⬆️</span>Videos hochladen<small>vom Gerät, auch mehrere</small><input type="file" id="rawFiles" accept="video/*" multiple></label>
+      <button id="loadNew" type="button" class="tile"><span class="ic">📂</span>Aus Ordner „Rohvideos“ laden<small id="loadInfo">nur neue Videos</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="nr">3</span>Musik, Logo und Einstellungen</h2>
+    <fieldset class="plain" id="settings">
+      <div id="sp" class="hidden">
+        <fieldset id="spDuration" class="output-mode">
+          <legend>Länge der Teile (ca., Schnitt auf dem Beat)</legend>
+          <div class="mode-switch" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+            <label><input type="radio" name="splen" value="15"><span>15 s</span></label>
+            <label><input type="radio" name="splen" value="30" checked><span>30 s</span></label>
+            <label><input type="radio" name="splen" value="45"><span>45 s</span></label>
+            <label><input type="radio" name="splen" value="60"><span>60 s</span></label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div><label class="t" for="spLogo">Logo</label><select id="spLogo"></select></div>
+          <div><label class="t" for="spThema">Thema (optional)</label><input type="text" id="spThema" list="themenList" maxlength="40" placeholder="z. B. Feierabendküche"></div>
+        </div>
+      </div>
+      <div id="hl" class="hidden">
+        <fieldset id="hlDuration" class="output-mode">
+          <legend>Highlight-Länge</legend>
+          <div class="mode-switch">
+            <label><input type="radio" name="duration" value="30" checked><span>30 s</span></label>
+            <label><input type="radio" name="duration" value="60"><span>60 s</span></label>
+            <label><input type="radio" name="duration" value="90"><span>90 s</span></label>
+            <label><input type="radio" name="duration" value="120"><span>120 s</span></label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div><label class="t" for="hlSong">Musik</label><select id="hlSong"></select></div>
+          <div><label class="t" for="hlLogo">Logo</label><select id="hlLogo"></select></div>
+          <div><label class="t" for="hlTrans">Übergang</label>
+            <select id="hlTrans">
+              <option value="cut">Harter Schnitt</option>
+              <option value="fade" selected>Überblenden</option>
+              <option value="flash">Weißer Blitz</option>
+              <option value="slide">Wischen nach links</option>
+              <option value="zoom">Zoom</option>
+              <option value="mix">Abwechselnd (alle)</option>
+            </select></div>
+          <div><label class="t" for="hlThema">Thema (optional)</label><input type="text" id="hlThema" list="themenList" maxlength="40" placeholder="z. B. Wochenrückblick"></div>
+        </div>
+      </div>
+      <label class="t" for="logoSize">Logo-Größe: <span id="sizeVal"></span> % der Bildbreite</label>
+      <input type="range" id="logoSize" min="10" max="70" step="1" value="35">
+      <canvas id="prev" class="hidden"></canvas>
+      <button id="anim" class="sec hidden" type="button">Logo-Animation ansehen</button>
+    </fieldset>
+  </section>
+
+  <section class="card">
+    <h2><span class="nr">4</span>Deine Videos</h2>
+    <p class="hint">Hier erscheinen deine Videos. Pro Video kürzen, Rubrik und Lied prüfen.</p>
+    <div id="jobs"></div>
+    <button id="sameAll" class="sec hidden">Auswahl vom ersten Video für alle übernehmen</button>
+    <button id="make">Alle Videos erstellen</button>
+    <progress id="prog" value="0" max="1" class="hidden"></progress>
+    <div id="status" role="status"></div>
+    <p class="hint" style="margin-top:10px">Jedes Video braucht so lange, wie es lang ist. Lass die Seite dabei offen und sichtbar (nicht minimieren, Bildschirm anlassen).</p>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>Fertig</h2>
+    <div class="list done-list" id="doneList"></div>
+    <video id="outVideo" controls playsinline class="hidden"></video>
+    <div class="grid2" style="margin-top:4px">
+      <button id="saveDropbox" class="hidden">In Dropbox speichern</button>
+      <button id="saveDrive" class="hidden">In Google Drive speichern</button>
+      <button id="share" class="sec">Teilen</button>
+      <button id="save" class="sec">Herunterladen</button>
+    </div>
+  </section>
+</div></main>
+
+<section class="dunkel" id="anleitung"><div class="in">
+  <h2>So geht's</h2>
+  <ol>
+    <li><b>Einmal einrichten:</b> Logos, Lieder und Rubriken in die Mediathek. Am PC optional die Ordner in Dropbox oder Google Drive verbinden.</li>
+    <li><b>Typ wählen:</b> Single-Post, Highlight oder Cutten.</li>
+    <li><b>Videos wählen:</b> hochladen oder nur die neuen aus dem Ordner „Rohvideos“ laden.</li>
+    <li><b>Prüfen:</b> pro Video kürzen, Rubrik und Lied kontrollieren.</li>
+    <li><b>Erstellen</b> und speichern, teilen oder direkt in den Ordner „Videos – Eingang“ legen.</li>
+  </ol>
+  <p class="hint" style="color:#cdb9a8">Am besten am PC in Chrome oder Edge. Am Handy geht es auch, dann den Bildschirm anlassen.</p>
+</div></section>
+
+<section id="live-kurs" style="padding:56px 0"><div class="in">
+  <h2>Lieber <em>gemeinsam lernen?</em></h2>
+  <p>Vier Abende live, höchstens 10 Frauen, deine eigenen Aufgaben aus Job, Familie und Haushalt. Auf der Warteliste sicherst du dir den Vorteilspreis von 197 € für die erste Runde.</p>
+  <p style="margin-top:16px"><a href="../../kurs/"><b>Zum Live-Kurs →</b></a></p>
+</div></section>
+
+<footer><div class="in">
+  <p><b>Die KI-Abkürzung</b>, für Frauen mit vollem Alltag. ki-abkuerzung.de</p>
+  <p><a href="../../">Startseite</a> · <a href="../../gratis/">Gratis</a> · <a href="../../impressum/">Impressum</a> · <a href="../../datenschutz/">Datenschutz</a></p>
+</div></footer>
+
+<script>
+/* ---------- Speicher (IndexedDB, sonst nur im Arbeitsspeicher) ---------- */
+let persistent = true;
+const MEM = new Map();
+const DB = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    let r;
+    try { r = indexedDB.open('video-studio', 1); } catch (e) { return rej(e); }
+    const to = setTimeout(() => rej(new Error('timeout')), 1500);
+    r.onupgradeneeded = () => r.result.createObjectStore('items', { keyPath: 'id' });
+    r.onsuccess = () => { clearTimeout(to); res(r.result); };
+    r.onerror = () => { clearTimeout(to); rej(r.error); };
+  }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => {
+    const t = db.transaction('items', mode); const out = fn(t.objectStore('items'));
+    t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }); };
+  const safe = async (memFn, dbFn) => {
+    if (persistent) { try { return await dbFn(); } catch (e) { persistent = false; } }
+    return memFn();
+  };
+  return {
+    putQuiet: async i => { MEM.set(i.id, i); try { await tx('readwrite', s => s.put(i)); } catch (e) {} },
+    put: i => { MEM.set(i.id, i); return safe(() => {}, () => tx('readwrite', s => s.put(i))); },
+    del: id => { MEM.delete(id); return safe(() => {}, () => tx('readwrite', s => s.delete(id))); },
+    all: () => safe(() => [...MEM.values()], async () => { const a = await tx('readonly', s => s.getAll()) || []; a.forEach(i => MEM.set(i.id, i)); return [...MEM.values()]; })
+  };
+})();
+
+const $ = id => document.getElementById(id);
+const DEFAULT_KURSE = 'Tipp, Geschichte, Fehler, Frage';
+let library = [], urls = {}, logoImgs = {};
+let kurse = [], themen = [];
+function fillThemen() { $('themenList').replaceChildren(...themen.map(t => new Option(t, t))); }
+async function addThema(t) {
+  t = (t || '').trim(); if (!t || themen.some(x => x.toLowerCase() === t.toLowerCase())) return;
+  themen.push(t); themen.sort((a, b) => a.localeCompare(b, 'de'));
+  $('themen').value = themen.join(', '); fillThemen();
+  await DB.put({ id: 'themen', type: 'setting', value: $('themen').value });
+}
+let jobs = [];            // {id, file, kurs, song, logo, offset, thumb(canvas), status, out:{blob,name}}
+let activeId = null, busy = false, jobSeq = 0;
+let outputs = [];
+
+const slug = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const today = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+const urlOf = it => urls[it.id] || (urls[it.id] = URL.createObjectURL(it.blob));
+const songs = () => library.filter(i => i.type === 'song').sort((a, b) => a.name.localeCompare(b.name, 'de'));
+const logos = () => library.filter(i => i.type === 'logo').sort((a, b) => a.name.localeCompare(b.name, 'de'));
+
+function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+
+async function loadLibrary() {
+  try { library = await DB.all() || []; } catch (e) { library = [...MEM.values()]; }
+  if (!persistent) $('status').textContent = 'Hinweis: In dieser Ansicht wird die Mediathek nicht dauerhaft gespeichert. Datei herunterladen und in Chrome öffnen.';
+  const k = library.find(i => i.id === 'kurse');
+  $('kurse').value = k ? k.value : DEFAULT_KURSE;
+  kurse = $('kurse').value.split(',').map(s => s.trim()).filter(Boolean);
+  const th = library.find(i => i.id === 'themen');
+  $('themen').value = th ? th.value : '';
+  themen = $('themen').value.split(',').map(s => s.trim()).filter(Boolean); fillThemen();
+  for (const l of logos()) if (!logoImgs[l.id]) { try { logoImgs[l.id] = await loadImage(urlOf(l)); } catch (e) {} }
+  if (!songs().length || !logos().length) $('mediathekBox').open = true;
+  await loadFs();
+  render();
+}
+
+function jobSelect(container, job, key, title, items, placeholder) {
+  const label = document.createElement('label'), select = document.createElement('select');
+  label.className = 't'; label.textContent = title;
+  label.htmlFor = select.id = job.id + '-' + key;
+  select.add(new Option(placeholder, ''));
+  for (const item of items) select.add(new Option(item.name, item.id));
+  select.value = job[key] || ''; select.disabled = busy;
+  select.onchange = () => {
+    job[key] = select.value; activeId = job.id; render();
+    document.getElementById(select.id)?.focus();
+  };
+  container.append(label, select);
+}
+const fmt = t => (Math.round(t * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+const trimOf = j => { const s0 = Math.max(0, j.start || 0), e0 = j.end == null ? (j.dur || Infinity) : j.end; return { s: s0, e: Math.max(s0 + 0.5, e0) }; };
+/* Vorschaubild an einer Stelle des Videos (fuer die Schieberegler) */
+const peek = {};
+async function peekFrame(j, t) {
+  peek[j.id] = t;
+  let v = j._pv;
+  if (!v) {
+    v = j._pv = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(j.file);
+    await new Promise(res => { v.onloadeddata = res; v.onerror = res; setTimeout(res, 8000); });
+  }
+  if (peek[j.id] !== t) return;
+  v.currentTime = Math.min(t, Math.max(0, (v.duration || t) - 0.05));
+  await new Promise(res => { v.onseeked = res; setTimeout(res, 1500); });
+  if (peek[j.id] !== t || !v.videoWidth) return;
+  const sc = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.dur = j.dur;
+  j.thumb = c; activeId = j.id;
+  document.querySelectorAll('.job').forEach(el => el.classList.toggle('active', el.dataset.id === j.id));
+  drawPreview(FLY + 0.5);
+}
+function trimBox(j) {
+  const box = document.createElement('div'); box.className = 'trim';
+  if (!j.dur) { box.textContent = 'Kürzen: Länge wird ermittelt …'; return box; }
+  const t = document.createElement('label'); t.className = 't'; t.style.margin = '0 0 4px'; t.textContent = 'Kürzen (nur der Teil zwischen Start und Ende wird verwendet)';
+  const mk = (val, name) => { const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = j.dur.toFixed(1); r.step = 0.1; r.value = val; r.disabled = busy; r.setAttribute('aria-label', name); return r; };
+  const { s, e } = trimOf(j);
+  const rs = mk(s, 'Start'), re = mk(Math.min(e, j.dur), 'Ende');
+  const ls = document.createElement('div'); ls.className = 'lbl';
+  const le = document.createElement('div'); le.className = 'lbl';
+  const upd = () => {
+    ls.innerHTML = '<span>Start: <b>' + fmt(j.start) + '</b></span><span>Länge: <b>' + fmt(trimOf(j).e - j.start) + '</b> von ' + fmt(j.dur) + '</span>';
+    le.innerHTML = '<span>Ende: <b>' + fmt(trimOf(j).e) + '</b></span><span></span>';
+  };
+  rs.oninput = () => { j.start = Math.min(+rs.value, (j.end ?? j.dur) - 0.5); if (j.start < 0) j.start = 0; rs.value = j.start; upd(); peekFrame(j, j.start); };
+  re.oninput = () => { j.end = Math.max(+re.value, j.start + 0.5); if (j.end > j.dur) j.end = j.dur; re.value = j.end; upd(); peekFrame(j, Math.max(0, j.end - 0.1)); };
+  upd();
+  box.append(t, rs, ls, re, le);
+  if (j.start > 0 || (j.end != null && j.end < j.dur - 0.05)) {
+    const r = document.createElement('button'); r.className = 'x'; r.type = 'button'; r.style.marginTop = '6px'; r.textContent = 'Kürzen zurücksetzen'; r.disabled = busy;
+    r.onclick = () => { j.start = 0; j.end = j.dur; render(); peekFrame(j, Math.min(1, j.dur / 2)); };
+    box.appendChild(r);
+  }
+  return box;
+}
+
+function listRow(it, img) {
+  const r = document.createElement('div'); r.className = 'item';
+  if (img) { const i = document.createElement('img'); i.src = img; i.alt = ''; r.appendChild(i); }
+  const s = document.createElement('span'); s.textContent = it.name; r.appendChild(s);
+  const x = document.createElement('button'); x.className = 'trash'; x.type = 'button'; x.textContent = '🗑'; x.title = 'Entfernen'; x.setAttribute('aria-label', it.name + ' entfernen');
+  x.onclick = async () => { await DB.del(it.id); delete logoImgs[it.id]; loadLibrary(); };
+  r.appendChild(x); return r;
+}
+
+/* Dateinamen: Datum_Rubrik_Lied, bei Doppelten -2, -3 … */
+function names() {
+  const seen = {}, out = {};
+  for (const j of jobs) {
+    const song = library.find(i => i.id === j.song);
+    if (!song) { out[j.id] = ''; continue; }
+    const th = slug(j.thema || '');
+    const base = today() + '_' + slug(j.kurs || j.file.name.replace(/\.[^.]+$/, '')) + '_' + slug(song.name) + (th ? '_' + th : '');
+    seen[base] = (seen[base] || 0) + 1;
+    out[j.id] = seen[base] > 1 ? base + '-' + seen[base] : base;
+  }
+  return out;
+}
+
+function render() {
+  const S = songs(), L = logos();
+  const mode = document.querySelector('input[name=output]:checked').value;
+  const split = mode === 'split', highlight = mode === 'highlight' || split;
+  $('hl').classList.toggle('hidden', mode !== 'highlight');
+  $('sp').classList.toggle('hidden', !split);
+  $('modeHint').textContent = split ? 'Ein langes Video (z. B. Musikvideo mit eigener Musik) wird in Teile zerlegt, jeweils auf dem Beat geschnitten. Der Originalton bleibt.' : highlight ? 'Szenen von 5–8 Sekunden, geschnitten auf dem Beat der Musik, abwechselnd aus bis zu zehn Rohvideos.' : 'Bis zu zehn Rohvideos. Musik und Logo pro Post wählen. Die Rubrik ist optional.';
+  for (const [id, items, label] of [['hlSong', S, 'Lied wählen'], ['hlLogo', L, 'Ohne Logo'], ['spLogo', L, 'Ohne Logo']]) {
+    const select = $(id), previous = select.value;
+    select.replaceChildren(new Option(label, ''), ...items.map(it => new Option(it.name, it.id)));
+    if (items.some(it => it.id === previous)) select.value = previous;
+    else if (id === 'hlSong' && items.length) select.value = items[0].id;
+  }
+  $('songList').innerHTML = ''; S.forEach(s => $('songList').appendChild(listRow(s)));
+  $('logoList').innerHTML = ''; L.forEach(l => $('logoList').appendChild(listRow(l, urlOf(l))));
+  for (const j of jobs) {
+    if (!j.song || !S.some(s => s.id === j.song)) j.song = S[0] && S[0].id;
+    if (j.logo !== '' && !L.some(s => s.id === j.logo)) j.logo = L[0]?.id;
+    if (j.kurs && !kurse.includes(j.kurs)) j.kurs = null;
+  }
+  const nm = names();
+  const box = $('jobs'); box.innerHTML = '';
+  jobs.forEach((j, idx) => {
+    const d = document.createElement('div'); d.className = 'job' + (j.id === activeId ? ' active' : ''); d.dataset.id = j.id;
+    const head = document.createElement('div'); head.className = 'jobhead';
+    const th = document.createElement('canvas'); th.title = 'Als Vorschau oben anzeigen';
+    if (j.thumb) { th.width = j.thumb.width; th.height = j.thumb.height; drawFrame(th.getContext('2d'), j.thumb, th.width, th.height, logoImgs[j.logo], FLY + 0.5); }
+    th.onclick = () => { activeId = j.id; render(); };
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const n = document.createElement('div'); n.className = 'nm'; n.textContent = (idx + 1) + '. ' + (highlight ? j.file.name : nm[j.id] || 'Lied wählen');
+    const st = document.createElement('div'); st.className = 'st'; st.textContent = j.file.name + (j.status ? ' · ' + j.status : '');
+    meta.append(n, st);
+    const x = document.createElement('button'); x.className = 'trash'; x.type = 'button'; x.textContent = '🗑'; x.title = 'Entfernen'; x.disabled = busy;
+    x.onclick = () => { jobs = jobs.filter(q => q !== j); if (activeId === j.id) activeId = jobs[0] && jobs[0].id; render(); };
+    head.append(th, meta, x); d.appendChild(head);
+    if (highlight) { box.appendChild(d); return; }
+
+    jobSelect(d, j, 'kurs', 'Rubrik', kurse.map(k => ({id:k, name:k})), 'Ohne Rubrik');
+    jobSelect(d, j, 'song', 'Musik', S, S.length ? 'Lied wählen' : 'Lied in der Mediathek hinzufügen');
+    jobSelect(d, j, 'logo', 'Logo', L, 'Ohne Logo');
+    const lt = document.createElement('label'); lt.className = 't'; lt.textContent = 'Thema (optional)';
+    const it = document.createElement('input'); it.type = 'text'; it.maxLength = 40; it.setAttribute('list', 'themenList'); it.value = j.thema || ''; it.disabled = busy;
+    it.placeholder = 'Wird in Titel und Beschreibung aufgegriffen'; lt.htmlFor = it.id = j.id + '-thema';
+    it.onchange = () => { j.thema = it.value.trim(); addThema(j.thema); const n = d.querySelector('.nm'); const nm2 = names(); if (n) n.textContent = (idx + 1) + '. ' + (nm2[j.id] || 'Lied wählen'); };
+    d.append(lt, it);
+    const row = document.createElement('div'); row.className = 'row';
+    const lo = document.createElement('label'); lo.textContent = 'Lied ab Sekunde'; lo.style.fontSize = '13px';
+    const io = document.createElement('input'); io.type = 'number'; io.min = 0; io.step = 1; io.value = j.offset; io.inputMode = 'numeric'; io.disabled = busy;
+    io.onchange = () => { j.offset = Math.max(0, +io.value || 0); };
+    row.append(lo, io); d.appendChild(row);
+    box.appendChild(d);
+  });
+  $('sameAll').classList.toggle('hidden', jobs.length < 2 || highlight);
+  $('make').disabled = busy || !jobs.length;
+  $('make').textContent = split ? 'In Teile aufteilen' : highlight ? 'Highlight erstellen' : jobs.length > 1 ? 'Alle ' + jobs.length + ' Posts erstellen' : 'Post erstellen';
+  for (const id of ['mode','hlDuration','hlSong','hlLogo','hlTrans','hlThema','themen','spDuration','spLogo','spThema','rawFiles','logoFile','songFile','logoSize','sameAll','kurse']) $(id).disabled = busy;
+  $('settings').disabled = busy || !jobs.length;
+  $('loadNew').disabled = busy || !FS_OK || !rawDir;
+  $('loadInfo').textContent = !FS_OK ? 'nur am PC mit Chrome/Edge' : !rawDir ? 'erst unter „Ordner einrichten“ wählen' : 'nur neue Videos aus „' + rawDir.name + '“';
+  $('sizeVal').textContent = $('logoSize').value;
+  drawPreview(FLY + 0.5);
+}
+
+$('logoFile').onchange = async e => {
+  for (const f of e.target.files) await DB.put({ id: 'logo_' + f.name, type: 'logo', name: f.name.replace(/\.[^.]+$/, ''), blob: f });
+  e.target.value = ''; loadLibrary();
+};
+$('songFile').onchange = async e => {
+  for (const f of e.target.files) { const name = f.name.replace(/\.[^.]+$/, ''); await DB.put({ id: 'song_' + name, type: 'song', name, blob: f }); }
+  e.target.value = ''; loadLibrary();
+};
+$('themen').onchange = async () => { await DB.put({ id: 'themen', type: 'setting', value: $('themen').value }); loadLibrary(); };
+$('hlThema').onchange = () => addThema($('hlThema').value);
+$('spThema').onchange = () => addThema($('spThema').value);
+$('spLogo').onchange = () => drawPreview(FLY + 0.5);
+$('kurse').onchange = async () => { await DB.put({ id: 'kurse', type: 'setting', value: $('kurse').value }); loadLibrary(); };
+$('logoSize').oninput = () => { render(); };
+$('sameAll').onclick = () => { const f = jobs[0]; jobs.forEach(j => { j.kurs = f.kurs; j.song = f.song; j.logo = f.logo; j.offset = f.offset; }); render(); };
+
+/* ---------- Ordner am PC (File System Access, Chrome/Edge) ---------- */
+const FS_OK = !!window.showDirectoryPicker;
+let rawDir = null, outDir = null, doneSet = new Set(), outOk = false;
+let fsVar = 'dropbox';
+const DIRS = { dropbox: { raw: null, out: null, done: new Set() }, drive: { raw: null, out: null, done: new Set() } };
+const VNAME = { dropbox: 'Dropbox', drive: 'Google Drive' };
+function useVar(v) { fsVar = v; rawDir = DIRS[v].raw; outDir = DIRS[v].out; doneSet = DIRS[v].done; }
+const VIDEO_EXT = /\.(mp4|mov|m4v|webm|avi|mkv|3gp)$/i;
+const flat = s => slug(s).replace(/-/g, '');
+const rawKey = f => f.name + '|' + f.size;
+
+/* Rubrik und Lied aus dem Dateinamen erkennen, z. B. "tipp_02.mov" oder "Mo Tipp 02 Sonntagslied.mp4" */
+function guessFromName(name) {
+  const base = name.replace(/\.[^.]+$/, ''), fb = flat(base);
+  let kurs = null, best = 0;
+  for (const k of kurse) { const fk = flat(k); if (fk && fb.includes(fk) && fk.length > best) { kurs = k; best = fk.length; } }
+  let song = null;
+  const S = songs();
+  const rest = kurs ? base.toLowerCase().replace(new RegExp(kurs.split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s_-]*'), 'i'), ' ') : base;
+  const num = (rest.match(/(?:^|[^0-9])(\d{1,2})(?![0-9])/) || [])[1];
+  if (num) song = S.find(x => /^\d+/.test(x.name) && parseInt(x.name, 10) === parseInt(num, 10));
+  if (!song) { let bl = 0; for (const x of S) { const fx = flat(x.name.replace(/^\d+[\s_-]*/, '')); if (fx.length > 2 && fb.includes(fx) && fx.length > bl) { song = x; bl = fx.length; } } }
+  return { kurs, song: song && song.id };
+}
+
+async function ensurePerm(h, mode) {
+  if (!h) return false;
+  try { if ((await h.queryPermission({ mode })) === 'granted') return true; return (await h.requestPermission({ mode })) === 'granted'; } catch (e) { return false; }
+}
+function showFs() {
+  if (!FS_OK) {
+    for (const v of ['dropbox', 'drive']) {
+      $('fsInfo_' + v).innerHTML = '<span class="dot"></span>nicht eingerichtet · geht nur am PC in Chrome oder Edge';
+      for (const b of ['pickRaw_', 'pickOut_', 'reset_']) $(b + v).disabled = true;
+    }
+    return;
+  }
+  for (const v of ['dropbox', 'drive']) {
+    const d = DIRS[v];
+    const ok = !!(d.raw && d.out), teil = !!(d.raw || d.out), an = ok && v === fsVar;
+    const txt = an ? 'aktiv, Ordner verbunden'
+      : ok ? 'Ordner verbunden, gerade nicht ausgewählt'
+      : teil ? 'noch nicht fertig: ' + (d.raw ? 'Ordner „Videos – Eingang“' : 'Ordner „Rohvideos“') + ' fehlt'
+      : 'nicht eingerichtet';
+    $('fsInfo_' + v).innerHTML = '<span class="dot' + (an ? ' on' : '') + '"></span>' + txt + (d.done.size ? ' · schon verarbeitet: ' + d.done.size : '');
+    $('pickRaw_' + v).textContent = 'Ordner „Rohvideos“' + (d.raw ? ' ✓' : ' wählen');
+    $('pickOut_' + v).textContent = 'Ordner „Videos – Eingang“' + (d.out ? ' ✓' : ' wählen');
+  }
+  document.querySelector('input[name=fsvar][value=' + fsVar + ']').checked = true;
+  if (typeof render === 'function' && $('loadInfo')) { $('loadNew').disabled = busy || !rawDir; $('loadInfo').textContent = !rawDir ? 'erst unter „Ordner einrichten“ wählen' : 'nur neue Videos aus „' + rawDir.name + '“'; }
+}
+async function loadFs() {
+  const it = id => library.find(i => i.id === id) || MEM.get(id);
+  // alte Einstellungen (vor 18.12.) gelten als Dropbox
+  const old = { raw: (it('dir_raw') || {}).handle, out: (it('dir_out') || {}).handle, done: (it('done_raw') || {}).list };
+  for (const v of ['dropbox', 'drive']) {
+    DIRS[v].raw = (it('dir_raw_' + v) || {}).handle || (v === 'dropbox' ? old.raw : null) || null;
+    DIRS[v].out = (it('dir_out_' + v) || {}).handle || (v === 'dropbox' ? old.out : null) || null;
+    DIRS[v].done = new Set((it('done_raw_' + v) || {}).list || (v === 'dropbox' ? old.done : null) || []);
+  }
+  useVar((it('fs_var') || {}).value || 'dropbox');
+  showFs();
+}
+async function saveDone(v = fsVar) { await DB.putQuiet({ id: 'done_raw_' + v, type: 'setting', list: [...DIRS[v].done] }); showFs(); }
+for (const v of ['dropbox', 'drive']) {
+  $('pickRaw_' + v).onclick = async () => { try { const h = await showDirectoryPicker({ id: 'roh_' + v, mode: 'read' }); DIRS[v].raw = h; await DB.putQuiet({ id: 'dir_raw_' + v, type: 'setting', handle: h }); useVar(fsVar); showFs(); render(); } catch (e) {} };
+  $('pickOut_' + v).onclick = async () => { try { const h = await showDirectoryPicker({ id: 'ein_' + v, mode: 'readwrite' }); DIRS[v].out = h; await DB.putQuiet({ id: 'dir_out_' + v, type: 'setting', handle: h }); useVar(fsVar); showFs(); render(); } catch (e) {} };
+  $('reset_' + v).onclick = async () => { DIRS[v].done.clear(); await saveDone(v); };
+}
+document.querySelectorAll('input[name=fsvar]').forEach(r => r.onchange = async () => { useVar(r.value); await DB.putQuiet({ id: 'fs_var', type: 'setting', value: r.value }); showFs(); render(); });
+
+$('loadNew').onclick = async () => {
+  const st = $('status');
+  if (!(await ensurePerm(rawDir, 'read'))) { st.textContent = 'Kein Zugriff auf den Ordner „Rohvideos“. Bitte unter „Ordner einrichten“ neu wählen.'; return; }
+  const inJobs = new Set(jobs.map(j => rawKey(j.file)));
+  const found = [];
+  for await (const [name, h] of rawDir.entries()) {
+    if (h.kind !== 'file' || !VIDEO_EXT.test(name)) continue;
+    const f = await h.getFile(); const k = rawKey(f);
+    if (doneSet.has(k) || inJobs.has(k)) continue;
+    found.push(f);
+  }
+  found.sort((a, b) => a.lastModified - b.lastModified);
+  st.textContent = found.length ? found.length + ' neue Rohvideos geladen. Bitte Rubrik und Lied prüfen.' : 'Keine neuen Rohvideos im Ordner.';
+  await addFiles(found, true);
+};
+
+async function saveToOutDir(blob, name, dir = outDir) {
+  const outDir = dir;
+  if (!outDir) return null;
+  try { if ((await outDir.queryPermission({ mode: 'readwrite' })) !== 'granted') return null; } catch (e) { return null; }
+  const base = name.replace(/\.[^.]+$/, ''), ext = name.slice(base.length);
+  let final = name, n = 1;
+  while (true) { try { await outDir.getFileHandle(final); n++; final = base + '-' + n + ext; } catch (e) { break; } }
+  const fh = await outDir.getFileHandle(final, { create: true });
+  const w = await fh.createWritable(); await w.write(blob); await w.close();
+  return final;
+}
+
+/* ---------- Logo-Animation ----------
+   Start: rechts an der Seite auf halber Höhe. Ziel: unten in der Mitte. Sanfter Bogen, dann leichtes Schweben. */
+const FLY = 2.2; // Sekunden
+const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
+function logoPos(t, W, H, lw, lh) {
+  const ex = (W - lw) / 2, ey = H - lh - H * 0.05;
+  const sx = W + lw * 0.1, sy = H * 0.45 - lh / 2;
+  const cx = W - lw * 0.6, cy = ey + lh * 0.3;
+  if (t >= FLY) { const bob = Math.sin((t - FLY) * 2.2) * H * 0.004; return { x: ex, y: ey + bob, a: 1 }; }
+  const p = ease(Math.max(0, t) / FLY), q = 1 - p;
+  return { x: q*q*sx + 2*q*p*cx + p*p*ex, y: q*q*sy + 2*q*p*cy + p*p*ey, a: Math.min(1, p * 2.5) };
+}
+function drawFrame(ctx, src, W, H, logoImg, t) {
+  if (src) ctx.drawImage(src, 0, 0, W, H); else { ctx.fillStyle = '#333'; ctx.fillRect(0, 0, W, H); }
+  if (!logoImg) return;
+  const lw = W * (+$('logoSize').value / 100), lh = lw * logoImg.naturalHeight / logoImg.naturalWidth;
+  const p = logoPos(t, W, H, lw, lh);
+  ctx.save(); ctx.globalAlpha = p.a; ctx.drawImage(logoImg, p.x, p.y, lw, lh); ctx.restore();
+}
+
+/* ---------- Videos hinzufügen + Vorschau ---------- */
+async function grabThumb(file) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
+  try {
+    await new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; setTimeout(rej, 8000); });
+    v.currentTime = Math.min(1, v.duration / 2 || 0);
+    await new Promise(res => { v.onseeked = res; setTimeout(res, 1500); });
+    const sc = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * sc); c.height = Math.round(v.videoHeight * sc);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.dur = v.duration; return c;
+  } catch (e) { return null; } finally { URL.revokeObjectURL(v.src); }
+}
+$('rawFiles').onchange = async e => { const files = [...e.target.files]; e.target.value = ''; await addFiles(files, true); };
+async function addFiles(files, guess) {
+  for (const f of files) {
+    if (jobs.length >= 10) { $('status').textContent = 'Zehn Videos ausgewählt. Weitere Dateien können im nächsten Durchgang verarbeitet werden.'; break; }
+    const prev = jobs[jobs.length - 1];
+    const g = guess ? guessFromName(f.name) : {};
+    const j = { id: 'j' + (++jobSeq), file: f, kurs: g.kurs || (prev ? prev.kurs : null), song: g.song || (prev ? prev.song : null), logo: prev ? prev.logo : null, offset: 0, start: 0, end: null, dur: 0, thumb: null, status: 'lädt Vorschau …', out: null };
+    jobs.push(j); if (!activeId) activeId = j.id; render();
+    j.thumb = await grabThumb(f);
+    if (j.thumb && isFinite(j.thumb.dur)) { j.dur = j.thumb.dur; j.end = j.dur; }
+    j.status = j.thumb ? '' : 'keine Vorschau möglich';
+    render();
+  }
+}
+function activeJob() { return jobs.find(j => j.id === activeId) || jobs[0]; }
+function drawPreview(t) {
+  const j = activeJob(), c = $('prev');
+  if (!j || !j.thumb) { c.classList.add('hidden'); $('anim').classList.add('hidden'); return; }
+  c.classList.remove('hidden'); $('anim').classList.remove('hidden');
+  c.width = j.thumb.width; c.height = j.thumb.height;
+  const md = document.querySelector('input[name=output]:checked').value;
+  drawFrame(c.getContext('2d'), j.thumb, c.width, c.height, logoImgs[md === 'highlight' ? $('hlLogo').value : md === 'split' ? $('spLogo').value : j.logo], t);
+}
+$('anim').onclick = () => {
+  const t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 1000; drawPreview(Math.max(t, 0.0001)); if (t < FLY + 1) requestAnimationFrame(step); };
+  step();
+};
+
+/* ---------- Video erstellen ---------- */
+function pickMime() {
+  const c = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
+             'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  return c.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+
+async function renderJob(ac, j, mime, onTick) {
+  const song = library.find(i => i.id === j.song);
+  const logoImg = logoImgs[j.logo];
+  const audioBuf = await ac.decodeAudioData(await song.blob.arrayBuffer());
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(j.file);
+  try {
+    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('Video kann nicht gelesen werden')); });
+    const scale = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+    const W = Math.round(v.videoWidth * scale / 2) * 2, H = Math.round(v.videoHeight * scale / 2) * 2;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    const dest = ac.createMediaStreamDestination();
+    const gain = ac.createGain(); gain.connect(dest);
+    const src = ac.createBufferSource(); src.buffer = audioBuf; src.loop = true; src.connect(gain);
+    const off = (j.offset || 0) % audioBuf.duration;
+    const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000, audioBitsPerSecond: 160_000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => rec.onstop = res);
+    const tr = trimOf({ start: j.start, end: j.end, dur: v.duration });
+    const s0 = Math.min(tr.s, Math.max(0, v.duration - 0.5)), e0 = Math.min(tr.e, v.duration);
+    const dur = e0 - s0;
+    if (s0 > 0.01) { v.currentTime = s0; await new Promise(res => { v.onseeked = res; setTimeout(res, 3000); }); }
+    drawFrame(ctx, v, W, H, logoImg, 0);
+    let raf, finish;
+    const ended = new Promise(res => finish = res);
+    v.onended = () => finish();
+    const loop = () => { const t = v.currentTime - s0; drawFrame(ctx, v, W, H, logoImg, t); onTick(t, dur); if (v.currentTime >= e0 - 0.02) { finish(); return; } raf = requestAnimationFrame(loop); };
+    rec.start(1000);
+    const t0 = ac.currentTime + 0.05; src.start(t0, off);
+    if (isFinite(dur) && dur > 1.2) { gain.gain.setValueAtTime(1, t0 + dur - 1.2); gain.gain.linearRampToValueAtTime(0, t0 + dur); }
+    await v.play(); loop();
+    await ended; v.pause();
+    drawFrame(ctx, v, W, H, logoImg, dur); cancelAnimationFrame(raf);
+    await new Promise(r => setTimeout(r, 150));
+    rec.stop(); src.stop(); await done;
+    stream.getTracks().forEach(t => t.stop());
+    return new Blob(chunks, { type: mime.split(';')[0] });
+  } finally { URL.revokeObjectURL(v.src); }
+}
+
+$('make').onclick = async () => {
+  const st = $('status'), prog = $('prog');
+  outOk = false;
+  if (FS_OK && outDir) {
+    outOk = await ensurePerm(outDir, 'readwrite');
+    if (!outOk) st.textContent = 'Kein Zugriff auf „' + outDir.name + '“. Videos werden erstellt, danach bitte unten „In Dropbox/Google Drive speichern“ klicken.';
+  } else if (FS_OK) st.textContent = 'Hinweis: Kein Zielordner gewählt („Ordner einrichten“). Videos danach mit „Herunterladen“ sichern.';
+  if (document.querySelector('input[name=output]:checked').value === 'highlight') return createHighlight();
+  if (document.querySelector('input[name=output]:checked').value === 'split') return createSplit();
+  const todo = jobs.slice();
+  if (!todo.length) { st.textContent = jobs.length ? 'Alle Videos in der Liste sind schon fertig.' : 'Bitte zuerst Rohvideos auswählen.'; return; }
+  const missJ = todo.find(j => !library.find(i => i.id === j.song));
+  if (missJ) { st.textContent = 'Bei Video ' + (jobs.indexOf(missJ) + 1) + ' fehlt noch das Lied.'; activeId = missJ.id; render(); return; }
+  const mime = pickMime();
+  if (!mime) { st.textContent = 'Dieser Browser kann leider keine Videos aufnehmen. Bitte aktuellen Chrome oder Safari nutzen.'; return; }
+  busy = true; outputs = []; $('result').classList.add('hidden'); render();
+  const nm = names(), ext = mime.includes('mp4') ? 'mp4' : 'webm';
+  let wake = null; try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  let ac;
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume();
+    prog.classList.remove('hidden');
+    for (let i = 0; i < todo.length; i++) {
+      const j = todo[i]; activeId = j.id; j.status = 'wird erstellt …'; render();
+      try {
+        const blob = await renderJob(ac, j, mime, (t, d) => {
+          prog.value = (i + (d ? t / d : 0)) / todo.length;
+          st.textContent = 'Video ' + (i + 1) + ' von ' + todo.length + ': ' + Math.round(t) + ' von ' + Math.round(d) + ' Sek.';
+        });
+        j.out = { blob, name: nm[j.id] + '.' + ext, key: rawKey(j.file) }; outputs.push(j.out);
+        j.status = 'fertig (' + (blob.size / 1048576).toFixed(1) + ' MB)';
+        if (outDir) {
+          try { const saved = await saveToOutDir(blob, j.out.name);
+                if (saved) { j.out.name = saved; j.out.saved = true; j.out.savedIn = { [fsVar]: true }; j.status += ' · gespeichert in „' + outDir.name + '“'; doneSet.add(rawKey(j.file)); await saveDone(); }
+                else j.status += ' · Zielordner nicht erreichbar'; }
+          catch (e) { j.status += ' · Speichern im Ordner fehlgeschlagen'; }
+        }
+      } catch (e) { j.status = 'Fehler: ' + (e && e.message ? e.message : e); }
+      render();
+    }
+    prog.value = 1;
+    const fails = todo.length - outputs.length;
+    st.textContent = outputs.length + ' von ' + todo.length + ' Videos fertig' + (fails ? ', ' + fails + ' mit Fehler (siehe Liste).' : '.');
+    showResults();
+  } catch (e) { st.textContent = 'Fehler: ' + (e && e.message ? e.message : e); }
+  finally { busy = false; if (ac) ac.close(); if (wake) try { wake.release(); } catch (e) {} render(); }
+};
+
+function showResults() {
+  if (!outputs.length) return;
+  const dl = $('doneList'); dl.innerHTML = '';
+  outputs.forEach(o => { const a = document.createElement('a'); a.href = '#'; a.textContent = '▶ ' + o.name;
+    a.onclick = ev => { ev.preventDefault(); const v = $('outVideo'); v.src = URL.createObjectURL(o.blob); v.classList.remove('hidden'); v.play(); };
+    dl.appendChild(a); });
+  $('result').classList.remove('hidden');
+  $('saveDropbox').classList.toggle('hidden', !(FS_OK && DIRS.dropbox.out));
+  $('saveDrive').classList.toggle('hidden', !(FS_OK && DIRS.drive.out));
+  const files = outputs.map(o => new File([o.blob], o.name, { type: o.blob.type }));
+  $('share').classList.toggle('hidden', !(navigator.canShare && navigator.canShare({ files })));
+}
+
+$('mode').onchange = () => { $('result').classList.add('hidden'); $('status').textContent = ''; render(); };
+$('hlLogo').onchange = () => drawPreview(FLY + 0.5);
+
+/* ---------- Beat-Erkennung (Bass-Energie, einfache Onset-Suche) ---------- */
+function detectBeats(buf) {
+  const sr = buf.sampleRate, ch = buf.numberOfChannels, n = buf.length;
+  const hop = Math.round(sr * 0.0116), win = hop * 2;
+  // Tiefpass (Bass/Kick) ueber gleitenden Mittelwert auf Mono-Signal
+  const mono = new Float32Array(n);
+  for (let c = 0; c < ch; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / ch; }
+  const a = Math.exp(-2 * Math.PI * 150 / sr); let y = 0;
+  for (let i = 0; i < n; i++) { y = (1 - a) * mono[i] + a * y; mono[i] = y; }
+  const frames = Math.floor((n - win) / hop), en = new Float32Array(Math.max(0, frames));
+  for (let f = 0; f < frames; f++) { let e = 0; const o = f * hop; for (let i = 0; i < win; i++) e += mono[o + i] * mono[o + i]; en[f] = e; }
+  const flux = new Float32Array(frames);
+  for (let f = 1; f < frames; f++) flux[f] = Math.max(0, en[f] - en[f - 1]);
+  const beats = [], W = Math.round(0.5 / 0.0116), minGap = 0.25;
+  for (let f = 1; f < frames - 1; f++) {
+    if (flux[f] <= flux[f - 1] || flux[f] < flux[f + 1]) continue;
+    let sum = 0, cnt = 0; for (let k = Math.max(0, f - W); k < Math.min(frames, f + W); k++) { sum += flux[k]; cnt++; }
+    if (flux[f] > 1.5 * (sum / cnt) && flux[f] > 0) {
+      const t = f * hop / sr;
+      if (!beats.length || t - beats[beats.length - 1] >= minGap) beats.push(t);
+    }
+  }
+  return beats;
+}
+/* Schnittpunkte: ab jeder Szene den ersten Beat zwischen min und max Sekunden, sonst nach max Sekunden */
+function cutPoints(beats, total, min, max) {
+  const cuts = [0]; let t = 0;
+  while (total - t > max) {
+    const b = beats.find(x => x >= t + min && x <= t + max);
+    t = b != null ? b : t + max;
+    if (total - t < 2) break;   // keine Mini-Szene am Ende
+    cuts.push(t);
+  }
+  cuts.push(total);
+  return cuts;
+}
+
+/* ---------- Aufteilen: langes Video in Teile, Schnitt auf dem Beat der eigenen Tonspur ---------- */
+function splitPoints(beats, dur, L) {
+  const pts = [0]; let t = 0;
+  while (dur - t > L * 1.5) {
+    const target = t + L, win = beats.filter(b => b >= target - 3 && b <= target + 3);
+    const b = win.length ? win.reduce((a, x) => Math.abs(x - target) < Math.abs(a - target) ? x : a) : target;
+    pts.push(b); t = b;
+  }
+  pts.push(dur);
+  return pts;
+}
+async function renderPart(ac, file, abuf, s0, e0, logoImg, mime, onTick) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
+  try {
+    await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej(new Error('Video kann nicht gelesen werden')); });
+    const scale = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+    const W = Math.round(v.videoWidth * scale / 2) * 2, H = Math.round(v.videoHeight * scale / 2) * 2;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+    const dest = ac.createMediaStreamDestination(), gain = ac.createGain(); gain.connect(dest);
+    let src = null;
+    if (abuf) { src = ac.createBufferSource(); src.buffer = abuf; src.connect(gain); }
+    if (s0 > 0.01) { v.currentTime = s0; await new Promise(res => { v.onseeked = res; setTimeout(res, 3000); }); }
+    const dur = e0 - s0;
+    const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000, audioBitsPerSecond: 160_000 });
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(res => rec.onstop = res);
+    drawFrame(ctx, v, W, H, logoImg, 0);
+    rec.start(1000);
+    const t0 = ac.currentTime + 0.05;
+    if (src) { src.start(t0, s0, dur + 0.1); gain.gain.setValueAtTime(1, t0 + Math.max(0, dur - 0.6)); gain.gain.linearRampToValueAtTime(0, t0 + dur); }
+    await v.play();
+    await new Promise(res => {
+      const loop = () => { const t = v.currentTime - s0; drawFrame(ctx, v, W, H, logoImg, t); onTick(t, dur);
+        if (v.currentTime >= e0 - 0.02 || v.ended) return res(); requestAnimationFrame(loop); };
+      loop();
+    });
+    v.pause(); await new Promise(r => setTimeout(r, 150));
+    rec.stop(); if (src) try { src.stop(); } catch (e) {} await done;
+    stream.getTracks().forEach(t => t.stop());
+    return new Blob(chunks, { type: mime.split(';')[0] });
+  } finally { URL.revokeObjectURL(v.src); }
+}
+async function createSplit() {
+  const st = $('status'), prog = $('prog'), mime = pickMime();
+  if (!jobs.length) { st.textContent = 'Bitte zuerst ein langes Video auswählen.'; return; }
+  if (!mime) { st.textContent = 'Dieser Browser unterstützt den Videoexport nicht.'; return; }
+  const L = Number(document.querySelector('input[name=splen]:checked').value), logoImg = logoImgs[$('spLogo').value];
+  const th = slug($('spThema').value || ''), ext = mime.includes('mp4') ? 'mp4' : 'webm';
+  busy = true; outputs = []; $('result').classList.add('hidden'); render();
+  let wake = null; try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  let ac;
+  try {
+    ac = new AudioContext(); await ac.resume(); prog.classList.remove('hidden'); prog.value = 0;
+    for (const j of jobs) {
+      j.status = 'Beats werden erkannt …'; render();
+      let abuf = null; try { abuf = await ac.decodeAudioData(await j.file.arrayBuffer()); } catch (e) {}
+      const meta = document.createElement('video'); meta.preload = 'metadata'; meta.src = URL.createObjectURL(j.file);
+      await new Promise(res => { meta.onloadedmetadata = res; meta.onerror = res; });
+      const dur = meta.duration; URL.revokeObjectURL(meta.src);
+      if (!isFinite(dur) || dur <= 0) { j.status = 'Fehler: Videolänge unbekannt'; continue; }
+      const pts = splitPoints(abuf ? detectBeats(abuf) : [], dur, L), n = pts.length - 1;
+      const base = today() + '_' + slug(j.file.name.replace(/\.[^.]+$/, '')) + (th ? '_' + th : '');
+      let ok = 0;
+      for (let k = 0; k < n; k++) {
+        j.status = 'Teil ' + (k + 1) + ' von ' + n + ' wird erstellt …'; render();
+        const blob = await renderPart(ac, j.file, abuf, pts[k], pts[k + 1], logoImg, mime, (t, d) => {
+          prog.value = (k + (d ? t / d : 0)) / n;
+          st.textContent = j.file.name + ': Teil ' + (k + 1) + ' von ' + n + ' (' + Math.round(t) + ' von ' + Math.round(d) + ' Sek.)';
+        });
+        const o = { blob, name: base + '_teil-' + (k + 1) + '.' + ext, key: rawKey(j.file) };
+        outputs.push(o); ok++;
+        if (outDir) { try { const saved = await saveToOutDir(blob, o.name); if (saved) { o.saved = true; o.savedIn = { [fsVar]: true }; o.name = saved; } } catch (e) {} }
+      }
+      j.status = ok + ' Teile fertig' + (abuf ? ' (Schnitt auf dem Beat)' : ' (keine Tonspur, feste Längen)');
+      if (outputs.length && outputs.every(o => o.saved)) { doneSet.add(rawKey(j.file)); await saveDone(); }
+      render();
+    }
+    prog.value = 1;
+    const unsaved = outputs.filter(o => !o.saved).length;
+    st.textContent = outputs.length + ' Teile fertig.' + (outDir ? (unsaved ? ' ' + unsaved + ' nicht im Zielordner, bitte unten „In Dropbox/Google Drive speichern“ klicken.' : ' Alle in „' + outDir.name + '“ gespeichert.') : '');
+    showResults();
+  } catch (e) { st.textContent = 'Fehler: ' + (e && e.message ? e.message : e); }
+  finally { busy = false; if (ac) ac.close(); if (wake) try { wake.release(); } catch (e) {} render(); }
+}
+
+async function createHighlight() {
+  const song = songs().find(item => item.id === $('hlSong').value);
+  const mime = pickMime();
+  if (!song || !mime) {
+    $('status').textContent = !song ? 'Bitte ein Lied in der Mediathek hinzufügen und auswählen.' : 'Dieser Browser unterstützt den Videoexport nicht.';
+    return;
+  }
+  const clips = [];
+  const total = Number(document.querySelector('input[name=duration]:checked').value);
+  let ac, stream, rec, music;
+  busy = true; outputs = []; $('result').classList.add('hidden'); render();
+  try {
+    ac = new AudioContext(); await ac.resume();
+    const buffer = await ac.decodeAudioData(await song.blob.arrayBuffer());
+    for (const job of jobs) {
+      const video = document.createElement('video');
+      video.muted = true; video.playsInline = true; video.preload = 'auto';
+      clips.push({ video, job });
+      await new Promise((ok, fail) => {
+        video.onloadeddata = ok; video.onerror = () => fail(new Error(job.file.name + ' kann in diesem Browser nicht gelesen werden.'));
+        video.src = URL.createObjectURL(job.file);
+      });
+      if (!Number.isFinite(video.duration) || video.duration <= 0) throw new Error('Ungültige Videolänge: ' + job.file.name);
+      const tr = trimOf({ start: job.start, end: job.end, dur: video.duration });
+      const c = clips[clips.length - 1]; c.s = Math.min(tr.s, Math.max(0, video.duration - 0.5)); c.avail = Math.min(tr.e, video.duration) - c.s;
+    }
+    /* Schnitte auf den Beat: alle 5-8 Sekunden, jeweils auf dem naechsten Beat */
+    const beats = detectBeats(buffer);
+    const cuts = cutPoints(beats, total, 5, 8);
+    const segs = [];
+    for (let i = 0; i < cuts.length - 1; i++) segs.push({ t0: cuts[i], t1: cuts[i + 1], clip: clips[i % clips.length] });
+    // pro Clip benoetigte Zeit, Startposition mittig im (gekuerzten) Clip, danach fortlaufend
+    for (const c of clips) {
+      const need = segs.filter(g => g.clip === c).reduce((a, g) => a + (g.t1 - g.t0), 0);
+      c.pos = c.s + Math.max(0, (c.avail - need) / 2);
+    }
+    for (const g of segs) {
+      const c = g.clip, len = g.t1 - g.t0;
+      if (c.pos + len > c.s + c.avail + 0.01) c.pos = c.s;      // zu kurz: von vorne
+      g.from = c.pos; c.pos += len;
+    }
+    const seekTo = (v, t) => new Promise(ok => { if (Math.abs(v.currentTime - t) < 0.04) return ok(); v.onseeked = () => ok(); setTimeout(ok, 1500); v.currentTime = t; });
+    await seekTo(segs[0].clip.video, segs[0].from);
+    const first = segs[0].clip.video, scale = Math.min(1, 1280 / Math.max(first.videoWidth, first.videoHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = 2 * Math.max(1, Math.round(first.videoWidth * scale / 2)); canvas.height = 2 * Math.max(1, Math.round(first.videoHeight * scale / 2));
+    const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, logo = logoImgs[$('hlLogo').value];
+    const drawVid = (v, dx = 0, zoom = 1, alpha = 1) => {
+      const sc = Math.min(W / v.videoWidth, H / v.videoHeight) * zoom, w = v.videoWidth * sc, h = v.videoHeight * sc;
+      ctx.save(); ctx.globalAlpha = alpha; ctx.drawImage(v, (W - w) / 2 + dx, (H - h) / 2, w, h); ctx.restore();
+    };
+    const drawLogo = t => {
+      if (!logo) return;
+      const w = W * Number($('logoSize').value)/100, h = w*logo.height/logo.width, pos = logoPos(t,W,H,w,h);
+      ctx.save(); ctx.globalAlpha = pos.a; ctx.drawImage(logo,pos.x,pos.y,w,h); ctx.restore();
+    };
+    const draw = (v, t) => { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); drawVid(v); drawLogo(t); };
+    /* Uebergang: p von 0 bis 1 in den ersten TD Sekunden der neuen Szene (Schnitt bleibt auf dem Beat) */
+    const TD = 0.45, TYPES = ['fade', 'flash', 'slide', 'zoom'], transSel = $('hlTrans').value;
+    const transOf = i => transSel === 'mix' ? TYPES[(i - 1) % TYPES.length] : transSel;
+    const ez = x => x * x * (3 - 2 * x);
+    const drawTrans = (type, prev, cur, p, t) => {
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      const q = ez(p);
+      if (type === 'fade' && prev) { drawVid(prev); drawVid(cur, 0, 1, q); }
+      else if (type === 'slide' && prev) { drawVid(prev, -q * W); drawVid(cur, (1 - q) * W); }
+      else if (type === 'zoom' && prev) { drawVid(prev); drawVid(cur, 0, 1.25 - 0.25 * q, q); }
+      else { drawVid(cur); ctx.save(); ctx.globalAlpha = 1 - q; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); } // Blitz (auch Fallback bei gleichem Clip)
+      drawLogo(t);
+    };
+    const dest = ac.createMediaStreamDestination();
+    music = ac.createBufferSource(); music.buffer = buffer; music.loop = true; music.connect(dest);
+    draw(first, 0);
+    stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    const chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    const stopped = new Promise(resolve => { rec.onstop = resolve; });
+    const bar = $('prog'); bar.value = 0; bar.classList.remove('hidden');
+    $('status').textContent = 'Highlight wird erstellt …';
+    rec.start(); music.start();
+    const started = ac.currentTime;
+    let prevVid = null;
+    for (let i = 0; i < segs.length; i++) {
+      const g = segs[i], video = g.clip.video, next = segs[i + 1];
+      const prev = prevVid && prevVid !== video ? prevVid : null, type = i > 0 ? transOf(i) : 'cut';
+      await seekTo(video, g.from);
+      await video.play();
+      // naechsten Clip schon vorbereiten, damit der Schnitt sauber auf dem Beat sitzt
+      let pre = false;
+      await new Promise((ok, fail) => {
+        function frame() {
+          if (video.error || rec.state === 'inactive') { fail(new Error('Videoaufnahme unterbrochen.')); return; }
+          const t = ac.currentTime - started;
+          const lt = t - g.t0;
+          if (type !== 'cut' && lt < TD) drawTrans(type, prev, video, Math.max(0, lt) / TD, t);
+          else {
+            if (prev && !prev.paused) prev.pause();
+            // naechsten Clip vorbereiten, damit der naechste Schnitt sauber auf dem Beat sitzt
+            if (!pre && next && next.clip !== g.clip) { pre = true; seekTo(next.clip.video, next.from); }
+            draw(video, t);
+          }
+          bar.value = Math.min(1, t / total);
+          if (t >= g.t1) ok(); else requestAnimationFrame(frame);
+        }
+        frame();
+      });
+      if (prev && !prev.paused) prev.pause();
+      if (!next) video.pause();
+      prevVid = video;   // laeuft weiter, damit der Uebergang bewegte Bilder zeigt
+    }
+    rec.stop(); await stopped;
+    const blob = new Blob(chunks, { type: mime.split(';')[0] });
+    if (!blob.size) throw new Error('Leere Aufnahme.');
+    const hth = slug($('hlThema').value || '');
+    const name = today() + '_Highlight_' + slug(song.name) + (hth ? '_' + hth : '') + (mime.includes('mp4') ? '.mp4' : '.webm');
+    outputs = [{ name, blob }]; showResults(); bar.value = 1;
+    $('status').textContent = 'Highlight fertig (' + segs.length + ' Szenen, Schnitte auf dem Beat).';
+    if (outDir) {
+      const saved = await saveToOutDir(blob, name);
+      if (saved) { outputs[0].saved = true; outputs[0].savedIn = { [fsVar]: true }; $('status').textContent = 'Highlight gespeichert in „' + outDir.name + '“ als ' + saved; }
+      else $('status').textContent = 'Highlight fertig, aber nicht im Zielordner gespeichert. Bitte unten „In Dropbox/Google Drive speichern“ klicken.';
+      showResults();
+    }
+  } catch (err) { $('status').textContent = 'Fehler: ' + (err.message || err); }
+  finally {
+    if (rec && rec.state !== 'inactive') rec.stop();
+    if (music) try { music.stop(); } catch {}
+    stream?.getTracks().forEach(track => track.stop()); if (ac) await ac.close();
+    for (const {video} of clips) { video.pause(); URL.revokeObjectURL(video.src); video.removeAttribute('src'); video.load(); }
+    busy = false; render();
+  }
+}
+
+async function saveAllTo(v) {
+  const st = $('status'), dir = DIRS[v].out;
+  if (!(await ensurePerm(dir, 'readwrite'))) { st.textContent = 'Kein Zugriff auf den ' + VNAME[v] + '-Ordner. Bitte unter „Ordner einrichten“ neu wählen.'; return; }
+  let n = 0;
+  for (const o of outputs) {
+    if (o.savedIn && o.savedIn[v]) continue;
+    try { const saved = await saveToOutDir(o.blob, o.name, dir); if (saved) { (o.savedIn = o.savedIn || {})[v] = true; o.saved = true; n++; if (o.key) DIRS[v].done.add(o.key); } } catch (e) {}
+  }
+  await saveDone(v);
+  st.textContent = n + ' Video(s) in ' + VNAME[v] + ' („' + dir.name + '“) gespeichert.';
+}
+$('saveDropbox').onclick = () => saveAllTo('dropbox');
+$('saveDrive').onclick = () => saveAllTo('drive');
+$('save').onclick = async () => {
+  for (const o of outputs) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(o.blob); a.download = o.name; document.body.appendChild(a); a.click(); a.remove();
+    await new Promise(r => setTimeout(r, 600));
+  }
+};
+$('share').onclick = async () => {
+  try { await navigator.share({ files: outputs.map(o => new File([o.blob], o.name, { type: o.blob.type })) }); } catch (e) {} };
+
+kurse = DEFAULT_KURSE.split(',').map(x => x.trim()); $('kurse').value = DEFAULT_KURSE; render();
+loadLibrary();
+</script>
+</body>
+</html>
